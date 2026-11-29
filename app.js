@@ -365,7 +365,7 @@ function cardHTML(app) {
   return `
     <article class="card" role="listitem" tabindex="0" data-id="${app.id}" aria-label="${escapeHtml(app.name)}">
       ${badges ? `<div class="card-badges">${badges}</div>` : ""}
-      <img class="icon" src="${app.icon}" alt="" width="68" height="68">
+      <img class="icon" src="${app.icon}" alt="" width="68" height="68" loading="lazy" decoding="async">
       <h3>${escapeHtml(app.name)}</h3>
       <div class="cat">${escapeHtml(app.category)}</div>
       <p class="blurb">${escapeHtml(app.blurb)}</p>
@@ -449,7 +449,7 @@ function openModal(app) {
   els.sheet.innerHTML = `
     <button class="modal-close" type="button" id="modal-close" aria-label="Close">×</button>
     <div class="modal-head">
-      <img src="${app.icon}" alt="" width="84" height="84">
+      <img src="${app.icon}" alt="" width="84" height="84" decoding="async">
       <div>
         <h2 id="modal-title">${escapeHtml(app.name)}</h2>
         <div class="cat">${escapeHtml(app.category)}${app.isNew ? " · New" : ""}</div>
