@@ -761,45 +761,65 @@ async function fetchJson(url) {
   return r.json();
 }
 
+async function fetchLiveVersion(url) {
+  try {
+    const data = await fetchJson(url);
+    const version = data && (data.versionName || data.version);
+    if (!version) return null;
+    let updated = "";
+    try {
+      const head = await fetch(url, { method: "HEAD", cache: "no-store" });
+      const lm = head.headers.get("last-modified");
+      if (lm) {
+        const d = new Date(lm);
+        if (!Number.isNaN(d.getTime())) updated = d.toISOString().slice(0, 10);
+      }
+    } catch (_) {}
+    return { version: String(version), updated };
+  } catch (_) {
+    return null;
+  }
+}
+
 async function fetchNovaLinxVersion() {
   const endpoints = [
     "https://lumenaiassistant.com/api/config",
     "https://lumenaiassistant.com/app-version.json",
   ];
   for (const url of endpoints) {
-    try {
-      const data = await fetchJson(url);
-      const version = data.versionName || data.version;
-      if (!version) continue;
-      let updated = "";
-      try {
-        const head = await fetch(url, { method: "HEAD", cache: "no-store" });
-        const lm = head.headers.get("last-modified");
-        if (lm) {
-          const d = new Date(lm);
-          if (!Number.isNaN(d.getTime())) updated = d.toISOString().slice(0, 10);
-        }
-      } catch (_) {}
-      return { version: String(version), updated };
-    } catch (_) {}
+    const rec = await fetchLiveVersion(url);
+    if (rec && rec.version) return rec;
   }
   return null;
 }
 
+function applyVersion(id, rec, fallback) {
+  const prev = VERSIONS[id] || {};
+  const file = (fallback && fallback[id]) || {};
+  const next = { ...prev, ...file };
+  if (rec && rec.version) next.version = rec.version;
+  if (rec && rec.updated) next.updated = rec.updated;
+  else if (!next.updated && file.updated) next.updated = file.updated;
+  VERSIONS[id] = next;
+}
+
 async function loadVersions() {
-  try {
-    const data = await fetchJson("./versions.json");
-    if (data && typeof data === "object") VERSIONS = { ...VERSIONS, ...data };
-  } catch (_) {}
-  try {
-    const live = await fetchNovaLinxVersion();
-    if (live && live.version) {
-      const prev = VERSIONS["nova-linx"] || {};
-      const rec = { version: live.version, updated: live.updated || prev.updated || "" };
-      VERSIONS["nova-linx"] = { ...prev, ...rec };
-      VERSIONS["nova-linx-android"] = { ...(VERSIONS["nova-linx-android"] || {}), ...rec };
-    }
-  } catch (_) {}
+  // Live product versions first; versions.json fills in anything the live fetch misses.
+  let file = {};
+  const fileP = fetchJson("./versions.json").then((data) => {
+    file = data && typeof data === "object" ? data : {};
+  }).catch(() => {});
+  const [nl, nc, as] = await Promise.all([
+    fetchNovaLinxVersion(),
+    fetchLiveVersion("https://lumenaiassistant.com/novacode/version.json"),
+    fetchLiveVersion("https://animesoul.onrender.com/version.json"),
+    fileP,
+  ]);
+  applyVersion("nova-linx", nl, file);
+  applyVersion("nova-linx-android", nl, file);
+  applyVersion("nova-linx-api", nl, file);
+  applyVersion("nova-code", nc, file);
+  applyVersion("animesoul", as, file);
   render();
   if (!els.modal.hidden) {
     const id = (location.hash.match(/app=([a-z0-9-]+)/i) || [])[1];
