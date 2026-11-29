@@ -1,6 +1,6 @@
 # Pixal Pulse Studio
 
-The official app catalog for Pixal Pulse Studio — a Play Store-style home for Nova Linx, Nova Code, AnimeSoul and the rest of the studio's apps.
+The official app catalog for Pixal Pulse Studio — apps for everyone, everywhere. A Play Store-style home for Nova Linx, Nova Code, AnimeSoul and the rest of the studio's apps.
 
 ## Live site
 

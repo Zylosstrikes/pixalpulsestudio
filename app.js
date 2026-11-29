@@ -3,9 +3,9 @@ const APPS = [
     id: "nova-linx",
     name: "Nova Linx",
     category: "Assistant",
-    blurb: "Your fast, friendly AI assistant — now with Lite Mode, offline chats, and one-tap prompts.",
+    blurb: "Your fast, friendly AI assistant, for everyone, everywhere — now with Lite Mode, offline chats, and one-tap prompts.",
     description:
-      "Nova Linx is a free AI chat assistant from Pixal Pulse Studio. Ask anything, get homework and math help, create pictures and videos, build apps, and talk by voice. Lite Mode turns on by itself on slow networks and basic phones, or you can toggle it. Chats stay saved on your device if the connection drops, with a Clear History button. One-tap prompt chips sit above the message box, and every reply has Save Output and Listen.",
+      "Nova Linx is a free AI chat assistant from Pixal Pulse Studio, for everyone, everywhere. Ask anything, get homework and math help, create pictures and videos, build apps, and talk by voice in the language you use. Lite Mode turns on by itself on slow networks and basic phones, or you can toggle it. Chats stay saved on your device if the connection drops, with a Clear History button. One-tap prompt chips sit above the message box, and every reply has Save Output and Listen.",
     icon: "icons/apps/nova-linx.png",
     whatsNew: [
       "Lite Mode for slow networks and basic phones — auto or manual",
@@ -30,9 +30,9 @@ const APPS = [
     id: "nova-linx-android",
     name: "Nova Linx for Android",
     category: "Android",
-    blurb: "The full Nova Linx app for your phone, with a home-screen widget.",
+    blurb: "The full Nova Linx app for your phone, for everyone, everywhere, with a home-screen widget.",
     description:
-      "Download the official Nova Linx APK for Android 7.0 and up. Install the app, then add the home-screen widget: tap the N to ask, tap the wave for voice. A desktop app is also listed on the download page.",
+      "Download the official Nova Linx APK for Android 7.0 and up, for people on every continent. Install the app, then add the home-screen widget: tap the N to ask, tap the wave for voice. A desktop app is also listed on the download page.",
     icon: "icons/apps/nova-linx-android.png",
     screenshots: [
       { src: "screenshots/nova-linx-android/phone-top.webp", alt: "Download page for the Android app", form: "phone" },
@@ -68,7 +68,7 @@ const APPS = [
     category: "Developer",
     blurb: "A browser code editor with live preview for the web and Python.",
     description:
-      "Nova Code is a browser IDE from Nova Linx. Edit HTML, CSS, JavaScript and Python, preview live, run your project, and get help as you go. Works on phones, computers and TV browsers.",
+      "Nova Code is a browser IDE from Nova Linx, for everyone, everywhere. Edit HTML, CSS, JavaScript and Python, preview live, run your project, and get help as you go. Works on phones, computers and TV browsers.",
     icon: "icons/apps/nova-code.png",
     screenshots: [
       { src: "screenshots/nova-code/phone-code.webp", alt: "Nova Code editor on a phone", form: "phone" },
@@ -86,7 +86,7 @@ const APPS = [
     category: "Entertainment",
     blurb: "Create and chat with anime characters, stories and places.",
     description:
-      "AnimeSoul is a place to discover and talk with anime characters, step into stories and locations, and create your own character with a personality and speaking style. Public or private — you choose.",
+      "AnimeSoul is a place for everyone, everywhere to discover and talk with anime characters, step into stories and locations, and create your own character with a personality and speaking style. Public or private — you choose.",
     icon: "icons/apps/animesoul.png",
     screenshots: [
       { src: "screenshots/animesoul/phone-foryou.webp", alt: "AnimeSoul For You discover page", form: "phone" },
