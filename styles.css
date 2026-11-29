@@ -38,7 +38,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { color-scheme: dark; scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 12px); }
-html, body { margin: 0; padding: 0; min-height: 100%; }
+html, body { margin: 0; padding: 0; min-height: 100%; max-width: 100%; }
+html { overflow-x: hidden; }
 body {
   font-family: var(--sans);
   background: var(--bg);
