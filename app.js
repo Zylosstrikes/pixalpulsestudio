@@ -1,3 +1,12 @@
+const NOVA_APK = "https://lumenaiassistant.com/download/nova-linx.apk";
+const NOVA_DESKTOP = {
+  win: "https://lumenaiassistant.com/download/nova-linx-setup.exe",
+  lin: "https://lumenaiassistant.com/download/nova-linx.AppImage",
+  macArm: "https://lumenaiassistant.com/download/nova-linx-mac-arm64.zip",
+  macIntel: "https://lumenaiassistant.com/download/nova-linx-mac-x64.zip",
+  page: "https://lumenaiassistant.com/download",
+};
+
 const APPS = [
   {
     id: "nova-linx",
@@ -21,7 +30,8 @@ const APPS = [
       { src: "screenshots/nova-linx/desktop-home.webp", alt: "Nova Linx on a computer, with prompt chips and Lite Mode", form: "desktop" },
     ],
     action: { label: "Open", href: "https://lumenaiassistant.com", type: "open" },
-    secondary: { label: "Get Android app", href: "https://lumenaiassistant.com/download/nova-linx.apk", type: "download" },
+    android: { kind: "file", label: "Download for Android", href: NOVA_APK },
+    desktop: { kind: "file", label: "Download for laptop/PC" },
     featured: true,
     isNew: true,
     showApi: true,
@@ -39,8 +49,9 @@ const APPS = [
       { src: "screenshots/nova-linx-android/phone-computers.webp", alt: "Windows, Linux and Mac downloads", form: "phone" },
       { src: "screenshots/nova-linx-android/desktop-top.webp", alt: "Download page on a computer", form: "desktop" },
     ],
-    action: { label: "Download", href: "https://lumenaiassistant.com/download/nova-linx.apk", type: "download" },
-    secondary: { label: "Download page", href: "https://lumenaiassistant.com/download", type: "open" },
+    action: { label: "Download", href: NOVA_APK, type: "download" },
+    android: { kind: "file", label: "Download for Android", href: NOVA_APK },
+    desktop: { kind: "file", label: "Download for laptop/PC" },
     featured: false,
     isNew: false,
   },
@@ -77,6 +88,8 @@ const APPS = [
       { src: "screenshots/nova-code/desktop-code.webp", alt: "Nova Code editor and preview on a computer", form: "desktop" },
     ],
     action: { label: "Open", href: "https://lumenaiassistant.com/novacode", type: "open" },
+    android: { kind: "web", label: "Open on web", href: "https://lumenaiassistant.com/novacode" },
+    desktop: { kind: "pwa", label: "Install on laptop", href: "https://lumenaiassistant.com/novacode" },
     featured: false,
     isNew: true,
   },
@@ -95,12 +108,17 @@ const APPS = [
       { src: "screenshots/animesoul/phone-places.webp", alt: "AnimeSoul places you can enter", form: "phone" },
     ],
     action: { label: "Open", href: "https://animesoul.onrender.com", type: "open" },
+    android: { kind: "web", label: "Open on web", href: "https://animesoul.onrender.com" },
+    desktop: { kind: "pwa", label: "Install on laptop", href: "https://animesoul.onrender.com" },
     featured: false,
     isNew: true,
   },
 ];
 
 const CATEGORIES = ["All", "Assistant", "Android", "Developer", "Entertainment"];
+const SEEN_KEY = "pps-last-seen-versions";
+const ICO_PHONE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"></rect><path d="M11 18h2" stroke-linecap="round"></path></svg>`;
+const ICO_LAPTOP = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M2 20h20" stroke-linecap="round"></path></svg>`;
 
 const els = {
   search: document.getElementById("search"),
@@ -123,6 +141,124 @@ let lastFocus = null;
 let lbShots = [];
 let lbIndex = 0;
 let lbStartX = 0;
+let VERSIONS = {};
+
+function deviceKind() {
+  const ua = navigator.userAgent || "";
+  if (/Android/i.test(ua)) return "android";
+  if (/iPhone|iPad|iPod/i.test(ua) || (/Mac/i.test(navigator.platform || "") && navigator.maxTouchPoints > 1)) {
+    return "ios";
+  }
+  return "desktop";
+}
+
+function desktopPlatform() {
+  const ua = navigator.userAgent || "";
+  const p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+  const hay = `${p} ${ua}`;
+  if (/Win/i.test(hay)) return "win";
+  if (/Mac/i.test(hay)) return "mac";
+  if (/Linux|X11|CrOS/i.test(hay)) return "lin";
+  return "win";
+}
+
+function isAppleSilicon() {
+  try {
+    const ua = navigator.userAgent || "";
+    if (/Macintosh/i.test(ua) && /ARM|Apple Silicon/i.test(ua)) return true;
+  } catch (_) {}
+  return true;
+}
+
+function novaDesktopUrl() {
+  const plat = desktopPlatform();
+  if (plat === "win") return NOVA_DESKTOP.win;
+  if (plat === "lin") return NOVA_DESKTOP.lin;
+  if (plat === "mac") return isAppleSilicon() ? NOVA_DESKTOP.macArm : NOVA_DESKTOP.macIntel;
+  return NOVA_DESKTOP.page;
+}
+
+function desktopHref(app) {
+  if (!app.desktop) return "";
+  if (app.desktop.kind === "file") return novaDesktopUrl();
+  return app.desktop.href || "";
+}
+
+function cmpVer(a, b) {
+  const pa = String(a || "").split(/[^\d]+/).filter(Boolean).map((n) => parseInt(n, 10) || 0);
+  const pb = String(b || "").split(/[^\d]+/).filter(Boolean).map((n) => parseInt(n, 10) || 0);
+  const len = Math.max(pa.length, pb.length);
+  for (let i = 0; i < len; i++) {
+    const d = (pa[i] || 0) - (pb[i] || 0);
+    if (d) return d;
+  }
+  return 0;
+}
+
+function getSeen() {
+  try {
+    return JSON.parse(localStorage.getItem(SEEN_KEY) || "{}") || {};
+  } catch (_) {
+    return {};
+  }
+}
+
+function markSeen(id, version) {
+  if (!id || !version) return;
+  try {
+    const seen = getSeen();
+    seen[id] = version;
+    localStorage.setItem(SEEN_KEY, JSON.stringify(seen));
+  } catch (_) {}
+}
+
+function getVersion(app) {
+  const rec = VERSIONS[app.id];
+  return rec && rec.version ? String(rec.version) : "";
+}
+
+function getUpdated(app) {
+  const rec = VERSIONS[app.id];
+  return rec && rec.updated ? rec.updated : "";
+}
+
+function hasUpdate(app) {
+  const latest = getVersion(app);
+  if (!latest) return false;
+  const seen = getSeen()[app.id];
+  if (!seen) return false;
+  return cmpVer(latest, seen) > 0;
+}
+
+function formatUpdated(iso) {
+  if (!iso) return "";
+  const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso + "T12:00:00" : iso);
+  if (Number.isNaN(d.getTime())) return "";
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  return `Updated ${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+function updateHref(app) {
+  const kind = deviceKind();
+  if (kind === "android" && app.android && app.android.href) return app.android.href;
+  if (app.desktop) {
+    const href = desktopHref(app);
+    if (href) return href;
+  }
+  if (app.android && app.android.href) return app.android.href;
+  return app.action && app.action.href ? app.action.href : "";
+}
+
+function applyUpdate(app) {
+  const href = updateHref(app);
+  const latest = getVersion(app);
+  if (latest) markSeen(app.id, latest);
+  render();
+  enhanceFeatured();
+  if (!els.modal.hidden) openModal(app);
+  toast("Opening the latest version");
+  if (href) window.open(href, "_blank", "noopener,noreferrer");
+}
 
 function actionAttrs(action) {
   const extra = action.type === "download" ? " download" : "";
@@ -147,14 +283,60 @@ function escapeHtml(s) {
     .replace(/"/g, "&quot;");
 }
 
-function cardHTML(app, { compact } = {}) {
-  const badge = app.isNew ? `<span class="badge">New</span>` : "";
+function downloadLink(app, slot, variant) {
+  const spec = app[slot];
+  if (!spec) return "";
+  const href = slot === "desktop" ? desktopHref(app) : spec.href;
+  if (!href) return "";
+  const isFile = spec.kind === "file";
+  const cls = variant === "btn"
+    ? `btn ${slot === "android" ? "btn-android" : "btn-laptop"}`
+    : `card-cta ${slot === "android" ? "android" : "laptop"}`;
+  const icon = slot === "android" ? ICO_PHONE : ICO_LAPTOP;
+  const extra = isFile ? " download" : "";
+  return `<a class="${cls}" href="${href}" target="_blank" rel="noopener noreferrer"${extra} data-mark-seen="${app.id}">${icon}${escapeHtml(spec.label)}</a>`;
+}
+
+function downloadButtons(app, variant) {
+  const android = downloadLink(app, "android", variant);
+  const desktop = downloadLink(app, "desktop", variant);
+  if (!android && !desktop) return "";
+  const macAlt = app.desktop && app.desktop.kind === "file" && desktopPlatform() === "mac" && variant === "btn"
+    ? `<a class="alt-link" href="${isAppleSilicon() ? NOVA_DESKTOP.macIntel : NOVA_DESKTOP.macArm}" target="_blank" rel="noopener noreferrer" download data-mark-seen="${app.id}">${isAppleSilicon() ? "Intel Mac version" : "Apple silicon version"}</a>`
+    : "";
+  return `<div class="download-actions">${android}${desktop}${macAlt}</div>`;
+}
+
+function versionMetaHTML(app, { withUpdate } = {}) {
+  const version = getVersion(app);
+  const updated = formatUpdated(getUpdated(app));
+  const showUpdate = withUpdate && hasUpdate(app);
+  if (!version && !updated && !showUpdate) return "";
+  return `<div class="app-meta">
+      ${version ? `<span class="app-version">Version ${escapeHtml(version)}</span>` : ""}
+      ${updated ? `<span class="app-updated">${escapeHtml(updated)}</span>` : ""}
+      ${showUpdate ? `<button class="btn btn-update" type="button" data-update="${app.id}"><span class="pulse-dot" aria-hidden="true"></span>Update<span class="update-pill">Update available</span></button>` : ""}
+    </div>`;
+}
+
+function installHint(app) {
+  const webOnly = (app.android && app.android.kind !== "file") || (app.desktop && (app.desktop.kind === "pwa" || app.desktop.kind === "web"));
+  if (!webOnly) return "";
+  if (app.android && app.android.kind === "file") return "";
+  return `<p class="install-hint">No Android or laptop installer is published yet. Open it in your browser, then use <strong>Install</strong> or <strong>Add to Home Screen</strong> to keep it like an app.</p>`;
+}
+
+function cardHTML(app) {
+  const badges = [
+    hasUpdate(app) ? `<span class="badge update-badge">Update available</span>` : "",
+    app.isNew ? `<span class="badge">New</span>` : "",
+  ].filter(Boolean).join("");
   const api = app.showApi
     ? `<a class="card-cta api" href="https://lumenaiassistant.com/developers" target="_blank" rel="noopener noreferrer">Get API key</a>`
     : "";
   return `
     <article class="card" role="listitem" tabindex="0" data-id="${app.id}" aria-label="${escapeHtml(app.name)}">
-      ${badge}
+      ${badges ? `<div class="card-badges">${badges}</div>` : ""}
       <img class="icon" src="${app.icon}" alt="" width="68" height="68">
       <h3>${escapeHtml(app.name)}</h3>
       <div class="cat">${escapeHtml(app.category)}</div>
@@ -163,6 +345,7 @@ function cardHTML(app, { compact } = {}) {
         <a ${actionAttrs(app.action)}>${escapeHtml(app.action.label)}</a>
         ${api}
       </div>
+      ${downloadButtons(app, "card")}
     </article>`;
 }
 
@@ -171,6 +354,22 @@ function matches(app, q, cat) {
   if (!q) return true;
   const hay = `${app.name} ${app.category} ${app.blurb} ${app.description}`.toLowerCase();
   return hay.includes(q);
+}
+
+function enhanceFeatured() {
+  const app = APPS.find((a) => a.id === "nova-linx");
+  const meta = document.getElementById("feat-meta");
+  const downloads = document.getElementById("feat-downloads");
+  const androidBtn = document.getElementById("feat-android");
+  const laptopBtn = document.getElementById("feat-laptop");
+  if (!app) return;
+  if (meta) meta.innerHTML = versionMetaHTML(app, { withUpdate: true });
+  if (downloads) {
+    const href = novaDesktopUrl();
+    if (laptopBtn) laptopBtn.href = href;
+    if (androidBtn) androidBtn.setAttribute("data-mark-seen", app.id);
+    if (laptopBtn) laptopBtn.setAttribute("data-mark-seen", app.id);
+  }
 }
 
 function render() {
@@ -191,6 +390,7 @@ function render() {
   els.grid.innerHTML = visible.map((a) => cardHTML(a)).join("");
   document.getElementById("result-count").textContent =
     filtering ? `${visible.length} app${visible.length === 1 ? "" : "s"}` : "All apps";
+  enhanceFeatured();
   observeCards();
 }
 
@@ -227,12 +427,15 @@ function openModal(app) {
         <div class="cat">${escapeHtml(app.category)}${app.isNew ? " · New" : ""}</div>
       </div>
     </div>
+    ${versionMetaHTML(app, { withUpdate: true })}
     <div class="actions" style="margin-bottom:16px">
       ${actionButton(app.action, true)}
       ${apiBtn}
       ${secondary}
       ${shareBtns}
     </div>
+    ${downloadButtons(app, "btn")}
+    ${installHint(app)}
     <p class="modal-desc">${escapeHtml(app.description)}</p>
     ${whatsNew}
     ${shots.length ? `<h3 class="shots-title">Screenshots</h3>
@@ -373,6 +576,22 @@ els.chips.addEventListener("click", (e) => {
 els.search.addEventListener("input", render);
 
 document.addEventListener("click", (e) => {
+  const upd = e.target.closest("[data-update]");
+  if (upd) {
+    e.preventDefault();
+    e.stopPropagation();
+    const app = APPS.find((a) => a.id === upd.getAttribute("data-update"));
+    if (app) applyUpdate(app);
+    return;
+  }
+  const seenBtn = e.target.closest("[data-mark-seen]");
+  if (seenBtn) {
+    const app = APPS.find((a) => a.id === seenBtn.getAttribute("data-mark-seen"));
+    if (app) {
+      const latest = getVersion(app);
+      if (latest) markSeen(app.id, latest);
+    }
+  }
   if (e.target.closest(".lb-prev")) { moveLightbox(-1); return; }
   if (e.target.closest(".lb-next")) { moveLightbox(1); return; }
   if (e.target.closest(".lb-close")) { closeLightbox(); return; }
@@ -385,7 +604,7 @@ document.addEventListener("click", (e) => {
   }
   if (e.target.id === "modal-close") closeModal();
   if (e.target.classList.contains("modal-backdrop")) closeModal();
-  if (e.target.closest(".card-cta") || e.target.closest(".btn") || e.target.closest(".modal")) return;
+  if (e.target.closest(".card-cta") || e.target.closest(".btn") || e.target.closest(".modal") || e.target.closest(".download-actions") || e.target.closest(".app-meta")) return;
   onActivateCard(e.target);
 });
 
@@ -430,10 +649,6 @@ els.lightbox.addEventListener("pointerup", (e) => {
   if (Math.abs(dx) > 50) moveLightbox(dx < 0 ? 1 : -1);
 });
 window.addEventListener("hashchange", openFromHash);
-
-render();
-openFromHash();
-
 
 function toast(msg) {
   let el = document.getElementById("pps-toast");
@@ -511,3 +726,60 @@ document.getElementById("feat-details")?.addEventListener("click", () => {
   const app = APPS.find((a) => a.id === "nova-linx");
   if (app) openModal(app);
 });
+
+async function fetchJson(url) {
+  const r = await fetch(url, { cache: "no-store" });
+  if (!r.ok) throw new Error("bad status");
+  return r.json();
+}
+
+async function fetchNovaLinxVersion() {
+  const endpoints = [
+    "https://lumenaiassistant.com/api/config",
+    "https://lumenaiassistant.com/app-version.json",
+  ];
+  for (const url of endpoints) {
+    try {
+      const data = await fetchJson(url);
+      const version = data.versionName || data.version;
+      if (!version) continue;
+      let updated = "";
+      try {
+        const head = await fetch(url, { method: "HEAD", cache: "no-store" });
+        const lm = head.headers.get("last-modified");
+        if (lm) {
+          const d = new Date(lm);
+          if (!Number.isNaN(d.getTime())) updated = d.toISOString().slice(0, 10);
+        }
+      } catch (_) {}
+      return { version: String(version), updated };
+    } catch (_) {}
+  }
+  return null;
+}
+
+async function loadVersions() {
+  try {
+    const data = await fetchJson("./versions.json");
+    if (data && typeof data === "object") VERSIONS = { ...VERSIONS, ...data };
+  } catch (_) {}
+  try {
+    const live = await fetchNovaLinxVersion();
+    if (live && live.version) {
+      const prev = VERSIONS["nova-linx"] || {};
+      const rec = { version: live.version, updated: live.updated || prev.updated || "" };
+      VERSIONS["nova-linx"] = { ...prev, ...rec };
+      VERSIONS["nova-linx-android"] = { ...(VERSIONS["nova-linx-android"] || {}), ...rec };
+    }
+  } catch (_) {}
+  render();
+  if (!els.modal.hidden) {
+    const id = (location.hash.match(/app=([a-z0-9-]+)/i) || [])[1];
+    const app = APPS.find((a) => a.id === id);
+    if (app) openModal(app);
+  }
+}
+
+render();
+openFromHash();
+loadVersions();

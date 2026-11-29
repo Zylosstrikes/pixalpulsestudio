@@ -12,19 +12,19 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Pixal Pulse">
   <title>Pixal Pulse Studio</title>
-  <link rel="icon" href="favicon.ico?v=20261129a" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261129a">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261129a">
-  <link rel="manifest" href="manifest.json?v=20261129a">
+  <link rel="icon" href="favicon.ico?v=20261129b" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261129b">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261129b">
+  <link rel="manifest" href="manifest.json?v=20261129b">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Pixal Pulse Studio">
   <meta property="og:description" content="The official app store for Pixal Pulse Studio — apps for everyone, everywhere. Open Nova Linx, Nova Code, AnimeSoul and more.">
-  <meta property="og:image" content="img/og.jpg?v=20261129a">
+  <meta property="og:image" content="img/og.jpg?v=20261129b">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Pixal Pulse Studio">
   <meta name="twitter:description" content="The official app store for Pixal Pulse Studio — apps for everyone, everywhere. Open Nova Linx, Nova Code, AnimeSoul and more.">
-  <meta name="twitter:image" content="img/og.jpg?v=20261129a">
-  <link rel="stylesheet" href="styles.css?v=20261129a">
+  <meta name="twitter:image" content="img/og.jpg?v=20261129b">
+  <link rel="stylesheet" href="styles.css?v=20261129b">
 </head>
 <body>
   <div class="ambiance" aria-hidden="true">
@@ -36,7 +36,7 @@
   <header class="header">
     <div class="wrap">
       <a class="brand" href="./" aria-label="Pixal Pulse Studio home">
-        <img src="icons/icon-192.png?v=20261129a" alt="" width="40" height="40">
+        <img src="icons/icon-192.png?v=20261129b" alt="" width="40" height="40">
         <span class="brand-name">Pixal Pulse<span>Studio</span></span>
       </a>
       <form class="search" role="search" action="#" onsubmit="return false">
@@ -74,11 +74,21 @@
             </div>
           </div>
           <p>Your fast, friendly AI assistant, for everyone, everywhere. New: Lite Mode for slow networks, chats that stay on this device, one-tap prompt chips, plus Save Output and Listen on every reply.</p>
+          <div id="feat-meta" class="app-meta"></div>
           <div class="actions">
             <a class="btn btn-primary" href="https://lumenaiassistant.com" target="_blank" rel="noopener noreferrer">Open</a>
             <a class="btn btn-api" href="https://lumenaiassistant.com/developers" target="_blank" rel="noopener noreferrer">Get API key</a>
-            <a class="btn btn-ghost" href="https://lumenaiassistant.com/download/nova-linx.apk" target="_blank" rel="noopener noreferrer" download>Get Android app</a>
             <button class="btn btn-ghost" type="button" id="feat-details" data-id="nova-linx">Details</button>
+          </div>
+          <div class="download-actions" id="feat-downloads">
+            <a class="btn btn-android" id="feat-android" href="https://lumenaiassistant.com/download/nova-linx.apk" target="_blank" rel="noopener noreferrer" download data-mark-seen="nova-linx">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"></rect><path d="M11 18h2" stroke-linecap="round"></path></svg>
+              Download for Android
+            </a>
+            <a class="btn btn-laptop" id="feat-laptop" href="https://lumenaiassistant.com/download/nova-linx-setup.exe" target="_blank" rel="noopener noreferrer" download data-mark-seen="nova-linx">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M2 20h20" stroke-linecap="round"></path></svg>
+              Download for laptop/PC
+            </a>
           </div>
         </div>
         <figure class="device" aria-hidden="true">
@@ -138,12 +148,15 @@
       <ul>
         <li><a href="https://lumenaiassistant.com">Nova Linx</a> — AI assistant</li>
         <li><a href="https://lumenaiassistant.com/download/nova-linx.apk">Nova Linx for Android</a> — Download the APK</li>
+        <li><a href="https://lumenaiassistant.com/download/nova-linx-setup.exe">Nova Linx for Windows</a></li>
+        <li><a href="https://lumenaiassistant.com/download/nova-linx.AppImage">Nova Linx for Linux</a></li>
+        <li><a href="https://lumenaiassistant.com/download/nova-linx-mac-arm64.zip">Nova Linx for Mac (Apple silicon)</a> · <a href="https://lumenaiassistant.com/download/nova-linx-mac-x64.zip">Intel Mac</a></li>
         <li><a href="https://lumenaiassistant.com/developers">Nova Linx API keys</a></li>
-        <li><a href="https://lumenaiassistant.com/novacode">Nova Code</a> — Browser code editor</li>
-        <li><a href="https://animesoul.onrender.com">AnimeSoul</a> — Chat with anime characters</li>
+        <li><a href="https://lumenaiassistant.com/novacode">Nova Code</a> — Open on the web or install from the browser (no Android or laptop installer yet)</li>
+        <li><a href="https://animesoul.onrender.com">AnimeSoul</a> — Open on the web or install from the browser (no Android or laptop installer yet)</li>
       </ul>
     </div>
   </noscript>
-  <script src="app.js?v=20261129a" defer></script>
+  <script src="app.js?v=20261129b" defer></script>
 </body>
 </html>

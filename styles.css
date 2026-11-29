@@ -423,7 +423,11 @@ body::before {
   font-size: 1.05rem;
   letter-spacing: -0.03em;
   margin: 2px 0 0;
+  padding-right: 0.5rem;
 }
+.card .cat { padding-right: 0.5rem; }
+.card:has(.card-badges) h3,
+.card:has(.card-badges) .cat { padding-right: 7.2rem; }
 .card .blurb {
   grid-column: 1 / -1;
   color: var(--muted);
@@ -934,4 +938,199 @@ main, .footer { position: relative; z-index: 1; }
 .toast.show {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
+}
+
+
+/* Downloads, versions and update badges */
+.card-badges {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  z-index: 1;
+  max-width: 58%;
+  pointer-events: none;
+}
+.card-badges .badge { position: static; }
+.badge.update-badge,
+.update-pill {
+  background: linear-gradient(90deg, #f59e0b, #f97316);
+  color: #1a0d00;
+  box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.55);
+  animation: update-pulse 1.6s ease-in-out infinite;
+}
+.update-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 3px 8px;
+  color: #1a0d00;
+}
+
+.download-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.card .download-actions {
+  grid-column: 1 / -1;
+  margin: 8px 0 0;
+}
+.download-actions .alt-link {
+  flex-basis: 100%;
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 650;
+  text-decoration: none;
+  margin-top: 2px;
+}
+.download-actions .alt-link:hover { text-decoration: underline; }
+
+.card-cta.android,
+.btn-android {
+  background: linear-gradient(90deg, #059669, #10b981);
+  box-shadow: 0 8px 18px rgba(5, 150, 105, 0.32);
+  color: #fff;
+  border: 1px solid transparent;
+}
+.card-cta.android:hover,
+.btn-android:hover {
+  background: linear-gradient(90deg, #10b981, #34d399);
+  box-shadow: 0 10px 24px rgba(16, 185, 129, 0.45);
+}
+.card-cta.laptop,
+.btn-laptop {
+  background: linear-gradient(90deg, #1d4ed8, #2563eb);
+  box-shadow: 0 8px 18px rgba(29, 78, 216, 0.32);
+  color: #fff;
+  border: 1px solid transparent;
+}
+.card-cta.laptop:hover,
+.btn-laptop:hover {
+  background: linear-gradient(90deg, #2563eb, #60a5fa);
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.45);
+}
+
+.btn-android,
+.btn-laptop,
+.card-cta.android,
+.card-cta.laptop {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btn-android svg,
+.btn-laptop svg,
+.card-cta.android svg,
+.card-cta.laptop svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.btn-android,
+.btn-laptop,
+.btn-update {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform .12s ease, box-shadow .15s, background .15s;
+}
+.btn-android:focus-visible,
+.btn-laptop:focus-visible,
+.btn-update:focus-visible { box-shadow: var(--focus); outline: none; }
+.btn-android:active,
+.btn-laptop:active,
+.btn-update:active { transform: translateY(1px) scale(0.98); }
+
+.app-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 14px;
+}
+.app-version {
+  font-weight: 750;
+  font-size: 0.95rem;
+  letter-spacing: -0.02em;
+}
+.app-updated {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.btn-update {
+  background: linear-gradient(90deg, #d97706, #f97316);
+  color: #fff;
+  border: 0;
+  box-shadow: 0 8px 18px rgba(217, 119, 6, 0.35);
+}
+.btn-update:hover {
+  background: linear-gradient(90deg, #f59e0b, #fb923c);
+  box-shadow: 0 10px 24px rgba(249, 115, 22, 0.5);
+}
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 0 rgba(255,255,255,0.7);
+  animation: update-pulse 1.6s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.install-hint {
+  margin: -4px 0 16px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  max-width: 42rem;
+}
+.install-hint strong { color: var(--text); font-weight: 650; }
+
+@keyframes update-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.55); transform: scale(1); }
+  50% { box-shadow: 0 0 0 8px rgba(249, 115, 22, 0); transform: scale(1.05); }
+}
+
+@media (max-width: 700px) {
+  .card .download-actions,
+  .download-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .card-cta.android,
+  .card-cta.laptop,
+  .btn-android,
+  .btn-laptop {
+    width: 100%;
+    font-size: 0.88rem;
+    min-height: 44px;
+  }
+  .card-badges { max-width: 64%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge.update-badge,
+  .update-pill,
+  .pulse-dot { animation: none !important; }
 }

@@ -1,4 +1,4 @@
-const CACHE = "pps-20261129a";
+const CACHE = "pps-20261129b";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -29,6 +29,21 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+
+  if (url.pathname.endsWith("/versions.json") || url.pathname.endsWith("versions.json")) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req))
+    );
+    return;
+  }
 
   if (req.mode === "navigate" || req.headers.get("accept")?.includes("text/html")) {
     event.respondWith(
