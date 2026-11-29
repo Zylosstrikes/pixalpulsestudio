@@ -1,10 +1,31 @@
 const NOVA_APK = "https://lumenaiassistant.com/download/nova-linx.apk";
-const NOVA_DESKTOP = {
-  win: "https://lumenaiassistant.com/download/nova-linx-setup.exe",
-  lin: "https://lumenaiassistant.com/download/nova-linx.AppImage",
-  macArm: "https://lumenaiassistant.com/download/nova-linx-mac-arm64.zip",
-  macIntel: "https://lumenaiassistant.com/download/nova-linx-mac-x64.zip",
-  page: "https://lumenaiassistant.com/download",
+const DESKTOP_BUILDS = {
+  "nova-linx": {
+    win: "https://lumenaiassistant.com/download/nova-linx-setup.exe",
+    lin: "https://lumenaiassistant.com/download/nova-linx.AppImage",
+    macArm: "https://lumenaiassistant.com/download/nova-linx-mac-arm64.zip",
+    macIntel: "https://lumenaiassistant.com/download/nova-linx-mac-x64.zip",
+    page: "https://lumenaiassistant.com/download",
+  },
+  "nova-linx-android": {
+    win: "https://lumenaiassistant.com/download/nova-linx-setup.exe",
+    lin: "https://lumenaiassistant.com/download/nova-linx.AppImage",
+    macArm: "https://lumenaiassistant.com/download/nova-linx-mac-arm64.zip",
+    macIntel: "https://lumenaiassistant.com/download/nova-linx-mac-x64.zip",
+    page: "https://lumenaiassistant.com/download",
+  },
+  "nova-code": {
+    win: "https://lumenaiassistant.com/download/nova-code-setup.exe",
+    lin: "https://lumenaiassistant.com/download/nova-code.AppImage",
+    macArm: "https://lumenaiassistant.com/download/nova-code-mac-arm64.zip",
+    macIntel: "https://lumenaiassistant.com/download/nova-code-mac-x64.zip",
+  },
+  animesoul: {
+    win: "https://lumenaiassistant.com/download/animesoul-setup.exe",
+    lin: "https://lumenaiassistant.com/download/animesoul.AppImage",
+    macArm: "https://lumenaiassistant.com/download/animesoul-mac-arm64.zip",
+    macIntel: "https://lumenaiassistant.com/download/animesoul-mac-x64.zip",
+  },
 };
 
 const APPS = [
@@ -88,8 +109,8 @@ const APPS = [
       { src: "screenshots/nova-code/desktop-code.webp", alt: "Nova Code editor and preview on a computer", form: "desktop" },
     ],
     action: { label: "Open", href: "https://lumenaiassistant.com/novacode", type: "open" },
-    android: { kind: "web", label: "Open on web", href: "https://lumenaiassistant.com/novacode" },
-    desktop: { kind: "pwa", label: "Install on laptop", href: "https://lumenaiassistant.com/novacode" },
+    android: { kind: "file", label: "Download for Android", href: "https://lumenaiassistant.com/download/nova-code.apk" },
+    desktop: { kind: "file", label: "Download for laptop/PC" },
     featured: false,
     isNew: true,
   },
@@ -108,8 +129,8 @@ const APPS = [
       { src: "screenshots/animesoul/phone-places.webp", alt: "AnimeSoul places you can enter", form: "phone" },
     ],
     action: { label: "Open", href: "https://animesoul.onrender.com", type: "open" },
-    android: { kind: "web", label: "Open on web", href: "https://animesoul.onrender.com" },
-    desktop: { kind: "pwa", label: "Install on laptop", href: "https://animesoul.onrender.com" },
+    android: { kind: "file", label: "Download for Android", href: "https://lumenaiassistant.com/download/animesoul.apk" },
+    desktop: { kind: "file", label: "Download for laptop/PC" },
     featured: false,
     isNew: true,
   },
@@ -170,17 +191,23 @@ function isAppleSilicon() {
   return true;
 }
 
-function novaDesktopUrl() {
+function desktopBuilds(app) {
+  return (app && DESKTOP_BUILDS[app.id]) || null;
+}
+
+function desktopFileUrl(app) {
+  const builds = desktopBuilds(app);
+  if (!builds) return (app && app.desktop && app.desktop.href) || "";
   const plat = desktopPlatform();
-  if (plat === "win") return NOVA_DESKTOP.win;
-  if (plat === "lin") return NOVA_DESKTOP.lin;
-  if (plat === "mac") return isAppleSilicon() ? NOVA_DESKTOP.macArm : NOVA_DESKTOP.macIntel;
-  return NOVA_DESKTOP.page;
+  if (plat === "win") return builds.win;
+  if (plat === "lin") return builds.lin;
+  if (plat === "mac") return isAppleSilicon() ? builds.macArm : builds.macIntel;
+  return builds.win || builds.page || "";
 }
 
 function desktopHref(app) {
   if (!app.desktop) return "";
-  if (app.desktop.kind === "file") return novaDesktopUrl();
+  if (app.desktop.kind === "file") return desktopFileUrl(app);
   return app.desktop.href || "";
 }
 
@@ -301,8 +328,9 @@ function downloadButtons(app, variant) {
   const android = downloadLink(app, "android", variant);
   const desktop = downloadLink(app, "desktop", variant);
   if (!android && !desktop) return "";
-  const macAlt = app.desktop && app.desktop.kind === "file" && desktopPlatform() === "mac" && variant === "btn"
-    ? `<a class="alt-link" href="${isAppleSilicon() ? NOVA_DESKTOP.macIntel : NOVA_DESKTOP.macArm}" target="_blank" rel="noopener noreferrer" download data-mark-seen="${app.id}">${isAppleSilicon() ? "Intel Mac version" : "Apple silicon version"}</a>`
+  const builds = desktopBuilds(app);
+  const macAlt = app.desktop && app.desktop.kind === "file" && desktopPlatform() === "mac" && variant === "btn" && builds
+    ? `<a class="alt-link" href="${isAppleSilicon() ? builds.macIntel : builds.macArm}" target="_blank" rel="noopener noreferrer" download data-mark-seen="${app.id}">${isAppleSilicon() ? "Intel Mac version" : "Apple silicon version"}</a>`
     : "";
   return `<div class="download-actions">${android}${desktop}${macAlt}</div>`;
 }
@@ -365,7 +393,7 @@ function enhanceFeatured() {
   if (!app) return;
   if (meta) meta.innerHTML = versionMetaHTML(app, { withUpdate: true });
   if (downloads) {
-    const href = novaDesktopUrl();
+    const href = desktopFileUrl(app);
     if (laptopBtn) laptopBtn.href = href;
     if (androidBtn) androidBtn.setAttribute("data-mark-seen", app.id);
     if (laptopBtn) laptopBtn.setAttribute("data-mark-seen", app.id);
