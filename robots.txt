@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://pixalpulsestudio.onrender.com/sitemap.xml
