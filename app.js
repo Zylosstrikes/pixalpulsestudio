@@ -150,9 +150,6 @@ const APPS = [
     action: { label: "Open", href: "https://lantern-yoru.onrender.com", type: "open" },
     android: { kind: "web", label: "Open on Android", href: "https://lantern-yoru.onrender.com" },
     desktop: { kind: "web", label: "Open on laptop/PC", href: "https://lantern-yoru.onrender.com" },
-    showApi: true,
-    apiLabel: "API",
-    apiHref: "lantern-yoru-api.html",
     featured: true,
     isNew: true,
   },
@@ -834,17 +831,16 @@ async function loadVersions() {
   const fileP = fetchJson("./versions.json").then((data) => {
     file = data && typeof data === "object" ? data : {};
   }).catch(() => {});
-  const [nl, nc, as] = await Promise.all([
+  const [nl, nc] = await Promise.all([
     fetchNovaLinxVersion(),
     fetchLiveVersion("https://lumenaiassistant.com/novacode/version.json"),
-    fetchLiveVersion("https://animesoul.onrender.com/version.json"),
     fileP,
   ]);
   applyVersion("nova-linx", nl, file);
   applyVersion("nova-linx-android", nl, file);
   applyVersion("nova-linx-api", nl, file);
   applyVersion("nova-code", nc, file);
-  applyVersion("animesoul", as, file);
+  applyVersion("animesoul", null, file);
   render();
   if (!els.modal.hidden) {
     const id = (location.hash.match(/app=([a-z0-9-]+)/i) || [])[1];
