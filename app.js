@@ -134,6 +134,21 @@ const APPS = [
     featured: false,
     isNew: true,
   },
+  {
+    id: "lantern-yoru",
+    name: "Lantern Yoru",
+    category: "Entertainment",
+    blurb: "Talk with original characters, on your phone, PC, or TV.",
+    description:
+      "Lantern Yoru is a character chat for everyone, everywhere. Discover people, make your own, and talk on a phone, a computer, or a television.",
+    icon: "https://lantern-yoru.onrender.com/icon-180.png",
+    screenshots: [
+      { src: "https://lantern-yoru.onrender.com/og.jpg", alt: "Lantern Yoru", form: "desktop" },
+    ],
+    action: { label: "Open", href: "https://lantern-yoru.onrender.com", type: "open" },
+    featured: true,
+    isNew: true,
+  },
 ];
 
 const CATEGORIES = ["All", "Assistant", "Android", "Developer", "Entertainment"];
