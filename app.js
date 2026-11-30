@@ -143,9 +143,16 @@ const APPS = [
       "Lantern Yoru is a character chat for everyone, everywhere. Discover people, make your own, and talk on a phone, a computer, or a television.",
     icon: "https://lantern-yoru.onrender.com/icon-180.png",
     screenshots: [
-      { src: "https://lantern-yoru.onrender.com/og.jpg", alt: "Lantern Yoru", form: "desktop" },
+      { src: "screenshots/lantern-yoru/phone-discover.webp", alt: "Lantern Yoru Tonight feed on a phone", form: "phone" },
+      { src: "screenshots/lantern-yoru/phone-chat.webp", alt: "A Lantern Yoru chat on a phone", form: "phone" },
+      { src: "screenshots/lantern-yoru/desktop-home.webp", alt: "Lantern Yoru on a computer", form: "desktop" },
     ],
     action: { label: "Open", href: "https://lantern-yoru.onrender.com", type: "open" },
+    android: { kind: "web", label: "Open on Android", href: "https://lantern-yoru.onrender.com" },
+    desktop: { kind: "web", label: "Open on laptop/PC", href: "https://lantern-yoru.onrender.com" },
+    showApi: true,
+    apiLabel: "API",
+    apiHref: "lantern-yoru-api.html",
     featured: true,
     isNew: true,
   },
@@ -369,14 +376,19 @@ function installHint(app) {
   return `<p class="install-hint">No Android or laptop installer is published yet. Open it in your browser, then use <strong>Install</strong> or <strong>Add to Home Screen</strong> to keep it like an app.</p>`;
 }
 
+function apiMarkup(app, variant) {
+  if (!app.showApi) return "";
+  const href = app.apiHref || "https://lumenaiassistant.com/developers";
+  const label = app.apiLabel || "Get API key";
+  const cls = variant === "btn" ? "btn btn-api" : "card-cta api";
+  return `<a class="${cls}" href="${href}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`;
+}
 function cardHTML(app) {
   const badges = [
     hasUpdate(app) ? `<span class="badge update-badge">Update available</span>` : "",
     app.isNew ? `<span class="badge">New</span>` : "",
   ].filter(Boolean).join("");
-  const api = app.showApi
-    ? `<a class="card-cta api" href="https://lumenaiassistant.com/developers" target="_blank" rel="noopener noreferrer">Get API key</a>`
-    : "";
+  const api = apiMarkup(app, "card");
   return `
     <article class="card" role="listitem" tabindex="0" data-id="${app.id}" aria-label="${escapeHtml(app.name)}">
       ${badges ? `<div class="card-badges">${badges}</div>` : ""}
@@ -444,9 +456,7 @@ function shotsOf(app) {
 function openModal(app) {
   lastFocus = document.activeElement;
   const secondary = actionButton(app.secondary, false);
-  const apiBtn = app.showApi
-    ? `<a class="btn btn-api" href="https://lumenaiassistant.com/developers" target="_blank" rel="noopener noreferrer">Get API key</a>`
-    : "";
+  const apiBtn = apiMarkup(app, "btn");
   const shots = shotsOf(app);
   const news = app.whatsNew || [];
   const whatsNew = news.length

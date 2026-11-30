@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07060f">
+  <title>Lantern Yoru API · Pixal Pulse Studio</title>
+  <link rel="stylesheet" href="styles.css?v=20261130e">
+  <style>
+    body { margin: 0; }
+    main { max-width: 720px; margin: 0 auto; padding: 28px 20px 64px; }
+    a { color: #c4b5fd; }
+    pre { overflow: auto; padding: 14px; border-radius: 14px; background: #16141f; border: 1px solid rgba(255,255,255,.08); }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.86rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <p><a href="./">← Pixal Pulse Studio</a></p>
+    <h1>Lantern Yoru API</h1>
+    <p>Talk to a Lantern Yoru character from your own app. No key is required. Send a POST request to the chat endpoint.</p>
+    <p><a class="btn btn-primary" href="https://lantern-yoru.onrender.com" target="_blank" rel="noopener noreferrer">Open Lantern Yoru</a></p>
+    <h2>Chat</h2>
+    <p><code>POST https://lantern-yoru.onrender.com/api/chat</code></p>
+    <pre><code>{
+  "characterId": "haru",
+  "messages": [
+    { "role": "user", "content": "Hey. You up?" }
+  ]
+}</code></pre>
+    <p>The reply comes back as plain text. Keep messages short. The last message must be from the user.</p>
+  </main>
+</body>
+</html>
