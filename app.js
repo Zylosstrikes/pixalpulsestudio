@@ -148,7 +148,7 @@ const APPS = [
       { src: "screenshots/lantern-yoru/desktop-home.webp", alt: "Lantern Yoru on a computer", form: "desktop" },
     ],
     action: { label: "Open", href: "https://lantern-yoru.onrender.com", type: "open" },
-    android: { kind: "web", label: "Open on Android", href: "https://lantern-yoru.onrender.com" },
+    android: { kind: "file", label: "Download for Android", href: "https://pixalpulsestudio.onrender.com/downloads/lantern-yoru.apk" },
     desktop: { kind: "web", label: "Open on laptop/PC", href: "https://lantern-yoru.onrender.com" },
     featured: true,
     isNew: true,

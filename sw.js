@@ -1,4 +1,4 @@
-const CACHE = "pps-20261130f";
+const CACHE = "pps-20261202a";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -29,6 +29,7 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+  if (url.pathname.endsWith(".apk")) return;
 
   if (url.pathname.endsWith("/versions.json") || url.pathname.endsWith("versions.json")) {
     event.respondWith(
