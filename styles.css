@@ -1177,3 +1177,32 @@ main, .footer { position: relative; z-index: 1; }
   .update-pill,
   .pulse-dot { animation: none !important; }
 }
+
+/* 20261217: account in the header */
+.acct { position: relative; flex-shrink: 0; }
+.btn-google { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; background: #fff; color: #1f1f1f; border: 1px solid #dadce0; font-weight: 600; }
+.btn-google:hover { background: #f6f6f6; }
+.btn-google:focus-visible, .acct-chip:focus-visible, .acct-menu button:focus-visible { box-shadow: var(--focus); outline: none; }
+.g-short { display: none; }
+.acct-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 12px 4px 5px; border-radius: 999px; border: 1px solid var(--line-strong, rgba(255,255,255,.16)); background: rgba(255,255,255,.06); color: inherit; cursor: pointer; font: inherit; }
+.acct-chip img, .acct-initial { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+.acct-initial { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #7c5cff, #3b82f6); color: #fff; font-weight: 700; font-size: 13px; }
+.acct-chip img:not([hidden]) + .acct-initial { display: none; }
+.acct-name { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: .9rem; }
+.acct-menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 200px; max-width: 80vw; padding: 10px; border-radius: 14px; background: #12101d; border: 1px solid var(--line-strong, rgba(255,255,255,.16)); box-shadow: 0 18px 40px rgba(0,0,0,.45); z-index: 60; }
+.acct-email { font-size: .82rem; color: var(--muted, #aaa6c3); padding: 4px 8px 8px; overflow-wrap: anywhere; }
+.acct-menu button { width: 100%; text-align: left; padding: 10px 8px; border-radius: 10px; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.acct-menu button:hover { background: rgba(255,255,255,.08); }
+.pps-offline { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 90; padding: 10px 16px; border-radius: 999px; background: #2a2140; color: #fff; border: 1px solid rgba(255,255,255,.18); box-shadow: 0 10px 30px rgba(0,0,0,.4); font-size: .9rem; max-width: calc(100vw - 32px); text-align: center; }
+@media (max-width: 700px) {
+  .header .wrap { grid-template-areas: "brand api acct" "search search search"; grid-template-columns: 1fr auto auto; }
+  .acct { grid-area: acct; }
+  .g-long { display: none; }
+  .g-short { display: inline; }
+  .btn-google { padding: 0 10px; min-height: 40px; font-size: .86rem; }
+  .acct-name { display: none; }
+  .acct-chip { padding: 4px; }
+}
+
+[hidden] { display: none !important; }
+.acct-who { display: flex; }

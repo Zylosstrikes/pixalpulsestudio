@@ -788,16 +788,9 @@ async function fetchLiveVersion(url) {
     const data = await fetchJson(url);
     const version = data && (data.versionName || data.version);
     if (!version) return null;
-    let updated = "";
-    try {
-      const head = await fetch(url, { method: "HEAD", cache: "no-store" });
-      const lm = head.headers.get("last-modified");
-      if (lm) {
-        const d = new Date(lm);
-        if (!Number.isNaN(d.getTime())) updated = d.toISOString().slice(0, 10);
-      }
-    } catch (_) {}
-    return { version: String(version), updated };
+    // No extra HEAD request: browsers hide Last-Modified on these cross-site responses, so the date
+    // always comes from versions.json. This halves the version requests on every store visit.
+    return { version: String(version), updated: "" };
   } catch (_) {
     return null;
   }
@@ -831,16 +824,17 @@ async function loadVersions() {
   const fileP = fetchJson("./versions.json").then((data) => {
     file = data && typeof data === "object" ? data : {};
   }).catch(() => {});
-  const [nl, nc] = await Promise.all([
+  const [nl, nc, asoul] = await Promise.all([
     fetchNovaLinxVersion(),
     fetchLiveVersion("https://lumenaiassistant.com/novacode/version.json"),
+    fetchLiveVersion("https://animesoul.onrender.com/version.json"),
     fileP,
   ]);
   applyVersion("nova-linx", nl, file);
   applyVersion("nova-linx-android", nl, file);
   applyVersion("nova-linx-api", nl, file);
   applyVersion("nova-code", nc, file);
-  applyVersion("animesoul", null, file);
+  applyVersion("animesoul", asoul, file);
   render();
   if (!els.modal.hidden) {
     const id = (location.hash.match(/app=([a-z0-9-]+)/i) || [])[1];
@@ -852,3 +846,147 @@ async function loadVersions() {
 render();
 openFromHash();
 loadVersions();
+
+/* 20261217: "Continue with Google" for the store. Sign-in runs through the Nova Linx Google redirect flow
+   (the same one Nova Code uses), which returns here with the name, email and picture in the URL hash. */
+(function storeAccount() {
+  const KEY = "pps-account";
+  const btn = document.getElementById("googleBtn");
+  const who = document.getElementById("acctWho");
+  const chip = document.getElementById("acctChip");
+  const menu = document.getElementById("acctMenu");
+  if (!btn || !who) return;
+  const storeNext = /(^|\.)pixalpulsestudio\.com$/i.test(location.hostname)
+    ? (location.hostname.toLowerCase().startsWith("www.") ? "store-www" : "store-com")
+    : "store";
+  btn.href = "https://lumenaiassistant.com/api/auth/google/start?next=" + storeNext;
+
+  function read() {
+    try {
+      const v = JSON.parse(localStorage.getItem(KEY) || "null");
+      return v && typeof v === "object" && (v.name || v.email) ? v : null;
+    } catch (_) { return null; }
+  }
+  function paint() {
+    const a = read();
+    btn.hidden = !!a;
+    who.hidden = !a;
+    if (!a) { closeMenu(); return; }
+    const label = a.name || a.email || "Signed in";
+    document.getElementById("acctName").textContent = label;
+    document.getElementById("acctInitial").textContent = label.trim().charAt(0).toUpperCase();
+    chip.setAttribute("aria-label", "Account: " + label);
+    const pic = document.getElementById("acctPic");
+    if (a.picture && /^https:\/\//.test(a.picture)) {
+      pic.onerror = () => { pic.hidden = true; };
+      pic.src = a.picture;
+      pic.hidden = false;
+    } else {
+      pic.hidden = true;
+      pic.removeAttribute("src");
+    }
+    document.getElementById("acctEmail").textContent = a.email || label;
+  }
+  function closeMenu() {
+    if (!menu) return;
+    menu.hidden = true;
+    chip.setAttribute("aria-expanded", "false");
+  }
+  chip.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const open = menu.hidden;
+    menu.hidden = !open;
+    chip.setAttribute("aria-expanded", String(open));
+    if (open) document.getElementById("acctSignOut").focus();
+  });
+  document.addEventListener("click", (e) => { if (!e.target.closest("#acctWho")) closeMenu(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu && !menu.hidden) { closeMenu(); chip.focus(); }
+  });
+  document.getElementById("acctSignOut").addEventListener("click", () => {
+    try { localStorage.removeItem(KEY); } catch (_) {}
+    paint();
+    btn.focus();
+    toast("Signed out");
+  });
+
+  const m = /^#nova-auth(-error)?=(.*)$/.exec(location.hash || "");
+  if (m) {
+    let val = "";
+    try { val = decodeURIComponent(m[2]); } catch (_) {}
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (_) {}
+    if (m[1]) {
+      setTimeout(() => toast(val || "Sign-in didn't finish. Try again."), 300);
+    } else {
+      try {
+        const j = JSON.parse(val);
+        if (j && (j.name || j.email)) {
+          const pic = typeof j.picture === "string" && /^https:\/\//.test(j.picture) ? j.picture : "";
+          localStorage.setItem(KEY, JSON.stringify({ name: String(j.name || "").slice(0, 80), email: String(j.email || "").slice(0, 120), picture: pic }));
+          setTimeout(() => toast("Signed in" + (j.name ? " as " + j.name : "")), 300);
+        }
+      } catch (_) {}
+    }
+  }
+  window.addEventListener("storage", (e) => { if (e.key === KEY) paint(); });
+  paint();
+})();
+
+/* 20261217: tell visitors when the store is offline (cached pages still work). */
+(function offlineNotice() {
+  let bar = null;
+  function show(on) {
+    if (on && !bar) {
+      bar = document.createElement("div");
+      bar.className = "pps-offline";
+      bar.setAttribute("role", "status");
+      bar.textContent = "You're offline. Showing saved pages; downloads need a connection.";
+      document.body.appendChild(bar);
+    } else if (!on && bar) {
+      bar.remove();
+      bar = null;
+    }
+  }
+  window.addEventListener("offline", () => show(true));
+  window.addEventListener("online", () => show(false));
+  if (navigator.onLine === false) show(true);
+})();
+
+/* 20261217: Escape clears the search box; Enter jumps to the results. */
+(function searchKeys() {
+  const s = document.getElementById("search");
+  if (!s) return;
+  s.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && s.value) {
+      e.preventDefault();
+      e.stopPropagation();
+      s.value = "";
+      render();
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      s.blur();
+      const c = document.getElementById("catalog");
+      if (c) c.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+})();
+
+/* 20261217: keep keyboard focus inside the app details dialog and the screenshot viewer. */
+(function focusTrap() {
+  function trap(container, e) {
+    const f = [...container.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+      .filter((el) => el.offsetParent !== null || el === document.activeElement);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && (document.activeElement === first || !container.contains(document.activeElement))) {
+      e.preventDefault(); last.focus();
+    } else if (!e.shiftKey && (document.activeElement === last || !container.contains(document.activeElement))) {
+      e.preventDefault(); first.focus();
+    }
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab") return;
+    if (els.lightbox && !els.lightbox.hidden) trap(els.lightbox, e);
+    else if (els.modal && !els.modal.hidden) trap(els.modal, e);
+  });
+})();

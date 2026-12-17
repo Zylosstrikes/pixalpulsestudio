@@ -1,4 +1,4 @@
-const CACHE = "pps-20261205b";
+const CACHE = "pps-20261217a";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -55,6 +55,23 @@ self.addEventListener("fetch", (event) => {
           return res;
         })
         .catch(() => caches.match("./index.html"))
+    );
+    return;
+  }
+
+  // Scripts and styles: network first (the browser revalidates cheaply with ETags), cached copy only when offline.
+  // Cache-first kept serving an old app.js after a deploy until the cache name changed.
+  if (/\.(js|css)$/.test(url.pathname) && !url.pathname.endsWith("/sw.js")) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req, { ignoreSearch: true }))
     );
     return;
   }
