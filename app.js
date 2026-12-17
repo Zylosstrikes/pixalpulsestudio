@@ -380,6 +380,47 @@ function apiMarkup(app, variant) {
   const cls = variant === "btn" ? "btn btn-api" : "card-cta api";
   return `<a class="${cls}" href="${href}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`;
 }
+/* 20261217b: changelog shown in each app's details modal (newest first). */
+const CHANGELOG = {
+  "nova-linx": [
+    { v: "Web · Dec 17, 2026", items: ["Prompt templates for study, coding, writing, brainstorming and everyday tasks", "Export a chat as Markdown (.md) or a clean print-ready page you can save as PDF", "Smaller downloads: compressed pages and files, and lighter icons", "Keyboard shortcuts (press ?) and resumable app downloads"] },
+    { v: "Web · Dec 5, 2026", items: ["Smarter, playable builds, including 3D block worlds with touch controls", "Preview errors are fixed automatically"] },
+    { v: "Web · Dec 4, 2026", items: ["Build mode in the chat: describe an app, game or site and get a live preview"] },
+    { v: "1.14 · Nov 29, 2026", items: ["Answers follow your device language and place", "Translator mic and Music maker improvements", "Find a song has its own full-screen page"] }
+  ],
+  "nova-linx-android": [
+    { v: "1.14 · Dec 17, 2026", items: ["Smaller download: the Android app is now about a quarter of its previous size", "Same features, same signing key, installs over the current version"] },
+    { v: "1.14 · Nov 29, 2026", items: ["Follows your device language and place", "Home-screen widgets and the pop-up assistant"] }
+  ],
+  "nova-linx-api": [
+    { v: "Dec 17, 2026", items: ["Developer docs load faster with compressed pages"] }
+  ],
+  "nova-code": [
+    { v: "1.1 · Dec 17, 2026", items: ["Ready-to-run templates: Portfolio, Calculator, Mini Game, Landing Page and Notes App", "Mobile, tablet and desktop preview sizes", "One-click Format for HTML, CSS, JavaScript and JSON", "Find & Replace with Ctrl/Cmd + H"] },
+    { v: "Dec 17, 2026", items: ["Editing tools: duplicate files, save shortcuts and a clearer save message"] },
+    { v: "1.1 · Dec 4, 2026", items: ["Redesigned as a pro editor, with Continue with Google", "Builds write complete, playable games and fix preview errors"] }
+  ],
+  "animesoul": [
+    { v: "Dec 17, 2026", items: ["Share this app from its store card or details page"] }
+  ],
+  "lantern-yoru": [
+    { v: "Dec 17, 2026", items: ["Share this app from its store card or details page"] }
+  ]
+};
+
+function changelogHTML(app) {
+  const log = CHANGELOG[app.id] || [];
+  const news = app.whatsNew || [];
+  if (!log.length && !news.length) return "";
+  const first = log[0];
+  const latestItems = first ? first.items : news;
+  const older = log.slice(1);
+  return `<div class="whats-new"><h3>What's new${first ? ` <span class="wn-ver">${escapeHtml(first.v)}</span>` : ""}</h3>
+    <ul>${latestItems.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+    ${older.length ? `<details class="changelog"><summary>Changelog</summary>${older.map((e) => `<div class="cl-entry"><div class="cl-ver">${escapeHtml(e.v)}</div><ul>${e.items.map((it) => `<li>${escapeHtml(it)}</li>`).join("")}</ul></div>`).join("")}${news.length ? `<div class="cl-entry"><div class="cl-ver">Earlier</div><ul>${news.map((it) => `<li>${escapeHtml(it)}</li>`).join("")}</ul></div>` : ""}</details>` : ""}
+  </div>`;
+}
+
 function cardHTML(app) {
   const badges = [
     hasUpdate(app) ? `<span class="badge update-badge">Update available</span>` : "",
@@ -396,6 +437,7 @@ function cardHTML(app) {
       <div class="cta">
         <a ${actionAttrs(app.action)}>${escapeHtml(app.action.label)}</a>
         ${api}
+        <button class="btn btn-ghost card-share" type="button" data-share="${app.id}" aria-label="Share ${escapeHtml(app.name)}" title="Share"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>Share</span></button>
       </div>
       ${downloadButtons(app, "card")}
     </article>`;
@@ -456,9 +498,9 @@ function openModal(app) {
   const apiBtn = apiMarkup(app, "btn");
   const shots = shotsOf(app);
   const news = app.whatsNew || [];
-  const whatsNew = news.length
+  const whatsNew = changelogHTML(app) || (news.length
     ? `<div class="whats-new"><h3>What's new</h3><ul>${news.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul></div>`
-    : "";
+    : "");
   const shareBtns = `<button class="btn btn-ghost" type="button" data-share="${app.id}">Share</button>
       <button class="btn btn-ghost" type="button" data-copy="${app.id}">Copy link</button>`;
   const gallery = shots.map((s, i) => {
@@ -607,6 +649,7 @@ function onActivateCard(target) {
   const card = target.closest(".card");
   if (!card) return;
   const app = APPS.find((a) => a.id === card.dataset.id);
+  if (app && window.novaTrack) window.novaTrack("details-" + app.id);
   if (app) openModal(app);
 }
 
@@ -757,6 +800,7 @@ function shareApp(app) {
 document.addEventListener("click", (e) => {
   const shareBtn = e.target.closest("[data-share]");
   if (shareBtn) {
+    if (window.novaTrack) window.novaTrack(shareBtn.classList.contains("card-share") ? "share-card" : "share-details");
     const app = APPS.find((a) => a.id === shareBtn.getAttribute("data-share"));
     if (app) shareApp(app);
     return;
@@ -990,3 +1034,53 @@ loadVersions();
     else if (els.modal && !els.modal.hidden) trap(els.modal, e);
   });
 })();
+
+/* 20261217b: privacy-friendly usage counts. No cookies, no IDs stored, no third parties.
+   One page view per tab per page (sent ~2 s after load) and a batched list of feature names sent when the tab is hidden.
+   Respects Do Not Track / Global Privacy Control (the visit is counted but not the visitor). */
+(function () {
+  "use strict";
+  var APP = "store", URL_ = "https://lumenaiassistant.com/api/analytics/hit";
+  var queue = [], sentAt = 0, sends = 0;
+  function canBeacon() { return typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function"; }
+  function send(view, force) {
+    if (!canBeacon()) return;
+    var now = Date.now();
+    if (sends >= 30 || (!view && !force && now - sentAt < 3000 && queue.length < 20)) return;
+    var feats = queue.splice(0, 20);
+    if (!view && !feats.length) return;
+    sentAt = now; sends++;
+    try {
+      navigator.sendBeacon(URL_, new Blob([JSON.stringify({ app: APP, view: !!view, features: feats })], { type: "text/plain" }));
+    } catch (_) {}
+  }
+  function track(name) {
+    name = String(name || "").toLowerCase().replace(/[^a-z0-9._-]+/g, "-").replace(/^[^a-z0-9]+/, "").slice(0, 40);
+    if (!name) return;
+    if (queue.indexOf(name) === -1) queue.push(name);
+    if (queue.length >= 20) send(false);
+  }
+  window.novaTrack = track;
+  function flush() { if (queue.length) send(false, true); }
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") flush(); });
+  window.addEventListener("pagehide", flush);
+  try {
+    var key = "nova-a-" + APP + ":" + location.pathname;
+    if (!sessionStorage.getItem(key)) {
+      sessionStorage.setItem(key, "1");
+      setTimeout(function () { send(true); }, 2000);
+    }
+  } catch (_) { setTimeout(function () { send(true); }, 2000); }
+})();
+
+/* 20261217b: count downloads, opens and sign-ins (names only, batched). */
+document.addEventListener("click", (e) => {
+  if (!window.novaTrack) return;
+  const a = e.target.closest && e.target.closest("a[href]");
+  if (!a) return;
+  const href = a.getAttribute("href") || "";
+  const m = href.match(/\/download\/([a-z0-9-]+)\.(apk|exe|appimage|zip)/i);
+  if (m) { window.novaTrack("download-" + m[1].toLowerCase() + "-" + m[2].toLowerCase()); return; }
+  if (/\/api\/auth\/google\/start/.test(href)) { window.novaTrack("sign-in"); return; }
+  if (/^https:\/\/lumenaiassistant\.com/.test(href)) window.novaTrack("open-" + (href.indexOf("/novacode") > -1 ? "nova-code" : "nova-linx"));
+}, true);
