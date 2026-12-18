@@ -1216,3 +1216,9 @@ main, .footer { position: relative; z-index: 1; }
 .changelog summary:focus-visible { outline: 2px solid #d8b4fe; outline-offset: 2px; border-radius: 6px; }
 .cl-entry { margin-top: 10px; }
 .cl-ver { font-size: 0.8rem; font-weight: 700; color: var(--text, #fff); margin-bottom: 4px; }
+
+/* 20261218a: on phones the Continue with Google button shares the header row with the brand and
+   "Get API key"; below ~412px the wordmark ran underneath "Get API key". Show the logo only there. */
+@media (max-width: 411px) {
+  .header .brand-name { display: none; }
+}
