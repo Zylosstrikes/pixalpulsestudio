@@ -4,7 +4,7 @@ The official app catalog for Pixal Pulse Studio — apps for everyone, everywher
 
 ## Live site
 
-Live at [https://pixalpulsestudio.onrender.com](https://pixalpulsestudio.onrender.com).
+Live at [https://zylosstrikes.github.io/pixalpulsestudio](https://zylosstrikes.github.io/pixalpulsestudio).
 
 `pixalpulsestudio.com` is not connected yet. After the domain is registered, point it at this Render static site to make that the public address.
 
