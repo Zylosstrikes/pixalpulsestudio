@@ -1249,3 +1249,122 @@ main, .footer { position: relative; z-index: 1; }
 }
 .card-cta.is-soon:hover,
 .btn.is-soon:hover { transform: none; }
+
+/* 20261225c: Featured Release Banner + What's New feed */
+.release-banner {
+  margin: 0 0 26px;
+  padding: 24px;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 122, 89, 0.28);
+  background:
+    radial-gradient(520px 220px at 100% 0%, rgba(255, 122, 89, 0.16), transparent 60%),
+    radial-gradient(520px 240px at 0% 100%, rgba(192, 132, 252, 0.18), transparent 60%),
+    linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+  box-shadow: var(--shadow);
+}
+.release-banner[hidden] { display: none; }
+.rb-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.rb-head h2 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin: 0 0 6px;
+}
+.rb-date { color: var(--muted); letter-spacing: 0.08em; }
+.rb-summary { margin: 0; color: var(--muted); max-width: 44rem; }
+.rb-jump { flex: 0 0 auto; }
+.rb-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.rb-item {
+  display: flex;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: rgba(7, 6, 15, 0.45);
+  min-width: 0;
+}
+.rb-item img { width: 44px; height: 44px; min-width: 44px; border-radius: 12px; }
+.rb-copy { min-width: 0; }
+.rb-copy h3 { margin: 0 0 4px; font-size: 1.05rem; font-family: var(--display); }
+.rb-copy p { margin: 0 0 12px; color: var(--muted); font-size: 0.95rem; }
+.rb-links, .wn-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.rb-links .btn, .wn-links .btn { min-height: 38px; padding: 6px 14px; font-size: 0.9rem; }
+
+.whats-new-feed .wn-filters { margin-bottom: 6px; }
+.wn-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.wn-entry {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.015));
+  overflow: hidden;
+}
+.wn-details summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+  list-style: none;
+}
+.wn-details summary::-webkit-details-marker { display: none; }
+.wn-details summary:focus-visible { outline: none; box-shadow: inset var(--focus); }
+.wn-details summary img { width: 36px; height: 36px; border-radius: 10px; }
+.wn-title { display: flex; flex-direction: column; min-width: 0; }
+.wn-app { font-size: 0.8rem; font-weight: 600; color: var(--accent); letter-spacing: 0.02em; }
+.wn-ver {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  font-size: 0.72rem;
+}
+.wn-name { font-weight: 600; font-size: 1.02rem; }
+.wn-date { color: var(--muted); font-size: 0.88rem; white-space: nowrap; }
+.wn-caret {
+  width: 9px; height: 9px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+  margin: -4px 4px 0 2px;
+}
+.wn-details[open] .wn-caret { transform: rotate(-135deg); margin-top: 4px; }
+.wn-notes { margin: 0; padding: 0 16px 4px 64px; color: var(--muted); }
+.wn-notes li { margin: 0 0 6px; }
+.wn-links { padding: 8px 16px 16px 64px; }
+.wn-foot { display: flex; justify-content: center; margin-top: 14px; }
+.wn-empty { padding: 18px; color: var(--muted); border: 1px dashed var(--line-strong); border-radius: 18px; }
+.wn-status.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .rb-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .release-banner { padding: 18px; border-radius: 22px; }
+  .rb-head { flex-direction: column; align-items: flex-start; }
+  .wn-details summary { grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; padding: 12px; }
+  .wn-date { grid-column: 2; font-size: 0.82rem; }
+  .wn-caret { grid-column: 3; grid-row: 1 / span 2; }
+  .wn-notes { padding-left: 16px; }
+  .wn-links { padding-left: 16px; }
+}

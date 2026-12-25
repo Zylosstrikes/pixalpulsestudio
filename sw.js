@@ -1,9 +1,11 @@
-const CACHE = "pps-20261225b";
+const CACHE = "pps-20261225c";
 const PRECACHE = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
+  "./updates.js",
+  "./updates.json",
   "./manifest.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
@@ -31,7 +33,7 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== location.origin) return;
   if (url.pathname.endsWith(".apk")) return;
 
-  if (url.pathname.endsWith("/versions.json") || url.pathname.endsWith("versions.json")) {
+  if (url.pathname.endsWith("versions.json") || url.pathname.endsWith("updates.json")) {
     event.respondWith(
       fetch(req)
         .then((res) => {

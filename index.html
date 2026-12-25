@@ -12,17 +12,17 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Pixal Pulse">
   <title>Pixal Pulse Studio</title>
-  <link rel="icon" href="favicon.ico?v=20261225b" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261225b">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261225b">
-  <link rel="manifest" href="manifest.json?v=20261225b">
+  <link rel="icon" href="favicon.ico?v=20261225c" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261225c">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261225c">
+  <link rel="manifest" href="manifest.json?v=20261225c">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Pixal Pulse Studio">
   <meta property="og:description" content="The official app store for Pixal Pulse Studio — apps for everyone, everywhere. Open Nova Linx, Nova Code, AnimeSoul and more.">
   <link rel="canonical" href="https://zylosstrikes.github.io/pixalpulsestudio/">
   <meta property="og:url" content="https://zylosstrikes.github.io/pixalpulsestudio/">
   <meta property="og:site_name" content="Pixal Pulse Studio">
-  <meta property="og:image" content="https://zylosstrikes.github.io/pixalpulsestudio/img/og.png?v=20261225b">
+  <meta property="og:image" content="https://zylosstrikes.github.io/pixalpulsestudio/img/og.png?v=20261225c">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/png">
@@ -30,13 +30,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Pixal Pulse Studio">
   <meta name="twitter:description" content="The official app store for Pixal Pulse Studio — apps for everyone, everywhere. Open Nova Linx, Nova Code, AnimeSoul and more.">
-  <meta name="twitter:image" content="https://zylosstrikes.github.io/pixalpulsestudio/img/og.png?v=20261225b">
+  <meta name="twitter:image" content="https://zylosstrikes.github.io/pixalpulsestudio/img/og.png?v=20261225c">
   <meta name="twitter:image:alt" content="Pixal Pulse Studio, the home of our apps">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://zylosstrikes.github.io/pixalpulsestudio/#org","name":"Pixal Pulse Studio","url":"https://zylosstrikes.github.io/pixalpulsestudio/","logo":"https://zylosstrikes.github.io/pixalpulsestudio/icons/icon-192.png"},{"@type":"WebSite","@id":"https://zylosstrikes.github.io/pixalpulsestudio/#site","name":"Pixal Pulse Studio","url":"https://zylosstrikes.github.io/pixalpulsestudio/","publisher":{"@id":"https://zylosstrikes.github.io/pixalpulsestudio/#org"}},{"@type":"ItemList","name":"Apps by Pixal Pulse Studio","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"WebApplication","name":"Nova Linx","url":"https://lumenaiassistant.com/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"A free AI chat assistant for everyone, everywhere.","image":"https://lumenaiassistant.com/og-image.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://zylosstrikes.github.io/pixalpulsestudio/#org"}}},{"@type":"ListItem","position":2,"item":{"@type":"SoftwareApplication","name":"Nova Linx for Android","url":"https://zylosstrikes.github.io/pixalpulsestudio/#app=nova-linx-android","applicationCategory":"UtilitiesApplication","operatingSystem":"Android 7.0+","downloadUrl":"https://lumenaiassistant.com/download/nova-linx.apk","softwareVersion":"1.14","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://zylosstrikes.github.io/pixalpulsestudio/#org"}}},{"@type":"ListItem","position":3,"item":{"@type":"WebApplication","name":"Nova Code","url":"https://lumenaiassistant.com/novacode","applicationCategory":"DeveloperApplication","operatingSystem":"Any","description":"A browser code editor with live preview, templates and AI help.","image":"https://lumenaiassistant.com/novacode/og-image.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://zylosstrikes.github.io/pixalpulsestudio/#org"}}}]}]}</script>
   <link rel="preconnect" href="https://lumenaiassistant.com">
   <link rel="preconnect" href="https://zylosstrikes.github.io/animesoul">
   <link rel="dns-prefetch" href="https://lumenaiassistant.com">
-  <link rel="stylesheet" href="styles.css?v=20261225b">
+  <link rel="stylesheet" href="styles.css?v=20261225c">
 </head>
 <body>
   <div class="ambiance" aria-hidden="true">
@@ -48,7 +48,7 @@
   <header class="header">
     <div class="wrap">
       <a class="brand" href="./" aria-label="Pixal Pulse Studio home">
-        <img src="icons/icon-192.png?v=20261225b" alt="" width="40" height="40">
+        <img src="icons/icon-192.png?v=20261225c" alt="" width="40" height="40">
         <span class="brand-name">Pixal Pulse<span>Studio</span></span>
       </a>
       <form class="search" role="search" action="#" onsubmit="return false">
@@ -93,6 +93,8 @@
       <p class="lede">Everything from Pixal Pulse Studio, in one place. Open it on the web or download it to your phone — wherever you are.</p>
       <p style="margin:-8px 0 22px;font-size:.95rem"><a href="keypad/" style="color:#c9b8ff;text-decoration:underline">Using a keypad / button phone? Open Keypad Store &rarr;</a></p>
 
+      <section class="release-banner" id="release-banner" aria-labelledby="release-title" hidden></section>
+
       <article class="featured reveal" id="featured">
         <div class="feat-copy">
           <p class="kicker" style="letter-spacing:.12em"><i></i> Featured</p>
@@ -132,6 +134,28 @@
         <h2>New</h2>
       </div>
       <div class="row" id="new-row" role="list"></div>
+    </section>
+
+    <section class="section wrap whats-new-feed" id="whats-new" aria-labelledby="whats-new-title">
+      <div class="section-head">
+        <h2 id="whats-new-title">What's New</h2>
+      </div>
+      <div class="whats-new-feed" id="whats-new-feed" hidden>
+        <div class="chips wn-filters" id="wn-filters" role="toolbar" aria-label="Filter updates by app"></div>
+        <ol class="wn-list" id="wn-list"></ol>
+        <div class="wn-foot">
+          <button type="button" class="btn btn-ghost" id="wn-more" aria-expanded="false" aria-controls="wn-list" hidden>Show earlier updates</button>
+          <p class="wn-status visually-hidden" id="wn-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+      <noscript>
+        <ul>
+          <li>Dec 25, 2026 — Lantern Yoru: free AI chat, voice replies, speech-to-text and pictures, plus Android 1.1.</li>
+          <li>Dec 25, 2026 — Nova Linx: clean chat bar with no purple highlight, and payments back.</li>
+          <li>Dec 25, 2026 — AnimeSoul: new GitHub Pages address, rebuilt downloads, and payments back.</li>
+          <li>Dec 18, 2026 — Nova Code: Publish &amp; Share live links.</li>
+        </ul>
+      </noscript>
     </section>
 
     <section class="section wrap" id="catalog">
@@ -188,6 +212,7 @@
       </ul>
     </div>
   </noscript>
-  <script src="app.js?v=20261225b" defer></script>
+  <script src="app.js?v=20261225c" defer></script>
+  <script src="updates.js?v=20261225c" defer></script>
 </body>
 </html>

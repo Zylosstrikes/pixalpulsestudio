@@ -1,0 +1,300 @@
+{
+  "apps": [
+    {
+      "id": "nova-linx",
+      "name": "Nova Linx",
+      "icon": "icons/apps/nova-linx.png"
+    },
+    {
+      "id": "nova-code",
+      "name": "Nova Code",
+      "icon": "icons/apps/nova-code.png"
+    },
+    {
+      "id": "lantern-yoru",
+      "name": "Lantern Yoru",
+      "icon": "icons/apps/lantern-yoru.png"
+    },
+    {
+      "id": "animesoul",
+      "name": "AnimeSoul",
+      "icon": "icons/apps/animesoul.png"
+    },
+    {
+      "id": "store",
+      "name": "Pixal Pulse Studio store",
+      "icon": "icons/icon-192.png"
+    }
+  ],
+  "featured": {
+    "kicker": "Featured release",
+    "date": "2026-12-25",
+    "title": "December 25 studio drop",
+    "summary": "Our apps are back on free hosting with their new addresses, payments are back, and Lantern Yoru has full AI chat, voice and pictures again.",
+    "items": [
+      {
+        "app": "lantern-yoru",
+        "title": "Lantern Yoru",
+        "text": "Full in-character AI chat, voice replies, speech-to-text and picture generation are back, plus the new Android 1.1 app.",
+        "links": [
+          {
+            "label": "Open Lantern Yoru",
+            "href": "https://yoru.lumenaiassistant.com/",
+            "style": "primary"
+          },
+          {
+            "label": "Android 1.1 APK",
+            "href": "https://zylosstrikes.github.io/pixalpulsestudio/downloads/lantern-yoru.apk",
+            "style": "ghost",
+            "download": true
+          }
+        ]
+      },
+      {
+        "app": "nova-linx",
+        "title": "Nova Linx",
+        "text": "The purple bar and highlight around the chat bar are gone, and Nova Linx Pro payments are working again.",
+        "links": [
+          {
+            "label": "Open Nova Linx",
+            "href": "https://lumenaiassistant.com/",
+            "style": "primary"
+          }
+        ]
+      },
+      {
+        "app": "nova-code",
+        "title": "Nova Code",
+        "text": "Publish & Share turns a project into a live link you can send to friends, and the store links to Nova Code are fixed.",
+        "links": [
+          {
+            "label": "Open Nova Code",
+            "href": "https://lumenaiassistant.com/novacode",
+            "style": "primary"
+          }
+        ]
+      },
+      {
+        "app": "animesoul",
+        "title": "AnimeSoul",
+        "text": "AnimeSoul lives at its new GitHub Pages address, with rebuilt desktop downloads and payments working again.",
+        "links": [
+          {
+            "label": "Open AnimeSoul",
+            "href": "https://zylosstrikes.github.io/animesoul/",
+            "style": "primary"
+          },
+          {
+            "label": "Android APK",
+            "href": "https://lumenaiassistant.com/download/animesoul.apk",
+            "style": "ghost",
+            "download": true
+          }
+        ]
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": "2026-12-25-lantern-yoru-free-ai",
+      "date": "2026-12-25",
+      "app": "lantern-yoru",
+      "title": "Free AI chat, voice and pictures",
+      "notes": [
+        "Full in-character AI chat replies are back.",
+        "Voice replies, speech-to-text and picture generation work again, with watermark-free character pictures.",
+        "Lantern Yoru is live at its new address, yoru.lumenaiassistant.com."
+      ],
+      "links": [
+        {
+          "label": "Open Lantern Yoru",
+          "href": "https://yoru.lumenaiassistant.com/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-lantern-yoru-android",
+      "date": "2026-12-25",
+      "app": "lantern-yoru",
+      "version": "Android 1.1",
+      "title": "New Lantern Yoru Android app",
+      "notes": [
+        "Lantern Yoru Android 1.1 opens yoru.lumenaiassistant.com directly.",
+        "If you have the older Lantern Yoru app installed, uninstall it first, then install this one."
+      ],
+      "links": [
+        {
+          "label": "Download Android 1.1",
+          "href": "https://zylosstrikes.github.io/pixalpulsestudio/downloads/lantern-yoru.apk",
+          "download": true
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-nova-linx-chat-bar",
+      "date": "2026-12-25",
+      "app": "nova-linx",
+      "title": "Clean chat bar and payments back",
+      "notes": [
+        "Removed the purple bar, focus box and highlight around the chat bar in dark and light mode.",
+        "The listening ring around the chat bar and mic button is now neutral.",
+        "Browsers and the Windows app now pick up the fixed look automatically.",
+        "Nova Linx Pro payments are working again."
+      ],
+      "links": [
+        {
+          "label": "Open Nova Linx",
+          "href": "https://lumenaiassistant.com/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-animesoul-new-home",
+      "date": "2026-12-25",
+      "app": "animesoul",
+      "title": "New home, rebuilt downloads, payments back",
+      "notes": [
+        "AnimeSoul is live at zylosstrikes.github.io/animesoul.",
+        "The Android app and the Windows, Linux and Mac downloads now open the new address.",
+        "AnimeSoul payments are working again, and character voices work through the new voice service."
+      ],
+      "links": [
+        {
+          "label": "Open AnimeSoul",
+          "href": "https://zylosstrikes.github.io/animesoul/"
+        },
+        {
+          "label": "Android APK",
+          "href": "https://lumenaiassistant.com/download/animesoul.apk",
+          "download": true
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-nova-code-links",
+      "date": "2026-12-25",
+      "app": "nova-code",
+      "title": "Nova Code links fixed",
+      "notes": [
+        "Nova Code opens at lumenaiassistant.com/novacode, and its store links no longer point to old addresses."
+      ],
+      "links": [
+        {
+          "label": "Open Nova Code",
+          "href": "https://lumenaiassistant.com/novacode"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-store-new-home",
+      "date": "2026-12-25",
+      "app": "store",
+      "title": "Store moved to GitHub Pages",
+      "notes": [
+        "The Pixal Pulse Studio store is live at zylosstrikes.github.io/pixalpulsestudio.",
+        "Continue with Google brings you back to the store after signing in.",
+        "Lantern Yoru's Open and Open on laptop/PC buttons are back."
+      ],
+      "links": []
+    },
+    {
+      "id": "2026-12-20-animesoul-chat-stage",
+      "date": "2026-12-20",
+      "app": "animesoul",
+      "version": "1.2.11",
+      "title": "New chat stage",
+      "notes": [
+        "A new chat stage with glass message bubbles.",
+        "Actions and speech are styled differently, and the message box has quick chips."
+      ],
+      "links": [
+        {
+          "label": "Open AnimeSoul",
+          "href": "https://zylosstrikes.github.io/animesoul/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-20-lantern-yoru-chat-stage",
+      "date": "2026-12-20",
+      "app": "lantern-yoru",
+      "title": "New chat stage",
+      "notes": [
+        "A new chat stage with glass message bubbles, separate styling for actions and speech, and a floating message box."
+      ],
+      "links": [
+        {
+          "label": "Open Lantern Yoru",
+          "href": "https://yoru.lumenaiassistant.com/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-20-nova-linx-pro",
+      "date": "2026-12-20",
+      "app": "nova-linx",
+      "version": "Android 1.15",
+      "title": "Pro follows your account",
+      "notes": [
+        "Nova Linx Pro follows your signed-in account in the Android app and the desktop app.",
+        "Pro refreshes when you come back to the app and resets when you switch accounts."
+      ],
+      "links": [
+        {
+          "label": "Open Nova Linx",
+          "href": "https://lumenaiassistant.com/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-nova-code-share",
+      "date": "2026-12-18",
+      "app": "nova-code",
+      "title": "Publish & Share live links",
+      "notes": [
+        "Publish a project and get a live link you can send to friends.",
+        "Friends can open the link and remix the project in Nova Code."
+      ],
+      "links": [
+        {
+          "label": "Open Nova Code",
+          "href": "https://lumenaiassistant.com/novacode"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-17-nova-linx-tools",
+      "date": "2026-12-17",
+      "app": "nova-linx",
+      "title": "Templates, export and faster pages",
+      "notes": [
+        "Prompt templates for study, coding, writing, brainstorming and everyday tasks.",
+        "Export a chat as Markdown or a clean print-ready page you can save as PDF.",
+        "Keyboard shortcuts (press ?) and resumable app downloads."
+      ],
+      "links": [
+        {
+          "label": "Open Nova Linx",
+          "href": "https://lumenaiassistant.com/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-17-nova-code-templates",
+      "date": "2026-12-17",
+      "app": "nova-code",
+      "version": "1.1",
+      "title": "Templates and editing tools",
+      "notes": [
+        "Ready-to-run templates: Portfolio, Calculator, Mini Game, Landing Page and Notes App.",
+        "Mobile, tablet and desktop preview sizes, one-click Format, and Find & Replace."
+      ],
+      "links": [
+        {
+          "label": "Open Nova Code",
+          "href": "https://lumenaiassistant.com/novacode"
+        }
+      ]
+    }
+  ]
+}
