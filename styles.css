@@ -1237,3 +1237,15 @@ main, .footer { position: relative; z-index: 1; }
   .actions .btn, .download-actions .btn { width: 100%; justify-content: center; }
 }
 .hero h1 { overflow-wrap: anywhere; hyphens: manual; }
+
+/* Unavailable actions (e.g. an app whose host is offline): same shape as the button, not clickable. */
+.card-cta.is-soon,
+.btn.is-soon {
+  opacity: 0.62;
+  cursor: default;
+  pointer-events: none;
+  box-shadow: none;
+  filter: grayscale(0.35);
+}
+.card-cta.is-soon:hover,
+.btn.is-soon:hover { transform: none; }

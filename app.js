@@ -147,9 +147,10 @@ const APPS = [
       { src: "screenshots/lantern-yoru/phone-chat.webp", alt: "A Lantern Yoru chat on a phone", form: "phone" },
       { src: "screenshots/lantern-yoru/desktop-home.webp", alt: "Lantern Yoru on a computer", form: "desktop" },
     ],
-    action: { label: "Open", href: "https://lantern-yoru.onrender.com", type: "open" },
+    // lantern-yoru.onrender.com is suspended (Render) and there is no free host for it yet.
+    action: { label: "Coming soon", type: "soon" },
     android: { kind: "file", label: "Download for Android", href: "https://zylosstrikes.github.io/pixalpulsestudio/downloads/lantern-yoru.apk" },
-    desktop: { kind: "web", label: "Open on laptop/PC", href: "https://lantern-yoru.onrender.com" },
+    desktop: { kind: "soon", label: "Coming soon on laptop/PC" },
     featured: true,
     isNew: true,
   },
@@ -307,6 +308,9 @@ function applyUpdate(app) {
 }
 
 function actionAttrs(action) {
+  if (action.type === "soon" || !action.href) {
+    return `class="card-cta is-soon" role="link" aria-disabled="true"`;
+  }
   const extra = action.type === "download" ? " download" : "";
   return `class="card-cta${action.type === "download" ? " download" : ""}" href="${action.href}" target="_blank" rel="noopener noreferrer"${extra}`;
 }
@@ -317,6 +321,9 @@ function btnClass(action, primary) {
 
 function actionButton(action, primary) {
   if (!action) return "";
+  if (action.type === "soon" || !action.href) {
+    return `<span class="${btnClass(action, primary)} is-soon" role="link" aria-disabled="true">${escapeHtml(action.label)}</span>`;
+  }
   const extra = action.type === "download" ? " download" : "";
   return `<a class="${btnClass(action, primary)}" href="${action.href}" target="_blank" rel="noopener noreferrer"${extra}>${escapeHtml(action.label)}</a>`;
 }
@@ -332,6 +339,13 @@ function escapeHtml(s) {
 function downloadLink(app, slot, variant) {
   const spec = app[slot];
   if (!spec) return "";
+  if (spec.kind === "soon") {
+    const soonCls = variant === "btn"
+      ? `btn ${slot === "android" ? "btn-android" : "btn-laptop"}`
+      : `card-cta ${slot === "android" ? "android" : "laptop"}`;
+    const soonIcon = slot === "android" ? ICO_PHONE : ICO_LAPTOP;
+    return `<span class="${soonCls} is-soon" role="link" aria-disabled="true">${soonIcon}${escapeHtml(spec.label)}</span>`;
+  }
   const href = slot === "desktop" ? desktopHref(app) : spec.href;
   if (!href) return "";
   const isFile = spec.kind === "file";
@@ -903,7 +917,7 @@ loadVersions();
   if (!btn || !who) return;
   const storeNext = /(^|\.)pixalpulsestudio\.com$/i.test(location.hostname)
     ? (location.hostname.toLowerCase().startsWith("www.") ? "store-www" : "store-com")
-    : "store";
+    : /(^|\.)github\.io$/i.test(location.hostname) ? "store-gh" : "store";
   btn.href = "https://lumenaiassistant.com/api/auth/google/start?next=" + storeNext;
 
   function read() {
