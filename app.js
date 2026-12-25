@@ -147,10 +147,10 @@ const APPS = [
       { src: "screenshots/lantern-yoru/phone-chat.webp", alt: "A Lantern Yoru chat on a phone", form: "phone" },
       { src: "screenshots/lantern-yoru/desktop-home.webp", alt: "Lantern Yoru on a computer", form: "desktop" },
     ],
-    // lantern-yoru.onrender.com is suspended (Render) and there is no free host for it yet.
-    action: { label: "Coming soon", type: "soon" },
+    // Hosted free on the studio box and served through the Cloudflare tunnel at yoru.lumenaiassistant.com.
+    action: { label: "Open", href: "https://yoru.lumenaiassistant.com", type: "open" },
     android: { kind: "file", label: "Download for Android", href: "https://zylosstrikes.github.io/pixalpulsestudio/downloads/lantern-yoru.apk" },
-    desktop: { kind: "soon", label: "Coming soon on laptop/PC" },
+    desktop: { kind: "web", label: "Open on laptop/PC", href: "https://yoru.lumenaiassistant.com" },
     featured: true,
     isNew: true,
   },
