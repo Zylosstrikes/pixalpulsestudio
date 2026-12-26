@@ -1,4 +1,4 @@
-const CACHE = "pps-20261226b";
+const CACHE = "pps-20261226c";
 const PRECACHE = [
   "./",
   "./index.html",

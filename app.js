@@ -882,18 +882,18 @@ async function loadVersions() {
   const fileP = fetchJson("./versions.json").then((data) => {
     file = data && typeof data === "object" ? data : {};
   }).catch(() => {});
-  const [nl, nc] = await Promise.all([
+  const [nl, nc, asv] = await Promise.all([
     fetchNovaLinxVersion(),
     fetchLiveVersion("https://lumenaiassistant.com/novacode/version.json"),
+    fetchLiveVersion("https://zylosstrikes.github.io/animesoul/version.json"),
     fileP,
   ]);
   applyVersion("nova-linx", nl, file);
   applyVersion("nova-linx-android", nl, file);
   applyVersion("nova-linx-api", nl, file);
   applyVersion("nova-code", nc, file);
-  // AnimeSoul version comes from versions.json: its version.json sends no CORS header, so a
-  // browser fetch from the store is always blocked (console error + wasted request).
-  applyVersion("animesoul", null, file);
+  // AnimeSoul version comes live from its version.json (CORS allowed); versions.json is the fallback.
+  applyVersion("animesoul", asv, file);
   render();
   if (!els.modal.hidden) {
     const id = (location.hash.match(/app=([a-z0-9-]+)/i) || [])[1];
