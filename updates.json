@@ -28,44 +28,32 @@
   ],
   "featured": {
     "kicker": "Featured release",
-    "date": "2026-12-25",
-    "title": "December 25 studio drop",
-    "summary": "Our apps are back on free hosting with their new addresses, payments are back, and Lantern Yoru has full AI chat, voice and pictures again.",
+    "date": "2026-12-26",
+    "title": "December 26 studio drop",
+    "summary": "New ways to study, talk, build and share across Nova Linx, Nova Code, Lantern Yoru and AnimeSoul, for everyone, everywhere. Plus a new vote box on the store so you can pick what we build next.",
     "items": [
       {
-        "app": "lantern-yoru",
-        "title": "Lantern Yoru",
-        "text": "Full in-character AI chat, voice replies, speech-to-text and picture generation are back, plus the new Android 1.1 app.",
+        "app": "nova-linx",
+        "title": "Nova Linx",
+        "text": "Hands-free Voice Chat, a global Exam Mode synced to exams worldwide like JAMB, WAEC, BECE, SAT, GCSE, A-Levels, CBSE, IELTS and custom exams, and one-tap shareable Answer Cards.",
         "links": [
           {
-            "label": "Open Lantern Yoru",
-            "href": "https://yoru.lumenaiassistant.com/",
+            "label": "Open Nova Linx",
+            "href": "https://lumenaiassistant.com/",
             "style": "primary"
           },
           {
-            "label": "Android 1.1 APK",
-            "href": "https://zylosstrikes.github.io/pixalpulsestudio/downloads/lantern-yoru.apk",
+            "label": "Android APK",
+            "href": "https://lumenaiassistant.com/download/nova-linx.apk",
             "style": "ghost",
             "download": true
           }
         ]
       },
       {
-        "app": "nova-linx",
-        "title": "Nova Linx",
-        "text": "The purple bar and highlight around the chat bar are gone, and Nova Linx Pro payments are working again.",
-        "links": [
-          {
-            "label": "Open Nova Linx",
-            "href": "https://lumenaiassistant.com/",
-            "style": "primary"
-          }
-        ]
-      },
-      {
         "app": "nova-code",
         "title": "Nova Code",
-        "text": "Publish & Share turns a project into a live link you can send to friends, and the store links to Nova Code are fixed.",
+        "text": "One-click Starter Templates and a Remix Gallery, so you can build and share a live web app in seconds.",
         "links": [
           {
             "label": "Open Nova Code",
@@ -75,26 +63,118 @@
         ]
       },
       {
+        "app": "lantern-yoru",
+        "title": "Lantern Yoru",
+        "text": "Character sharing: share your custom characters with a link, and friends anywhere can open and import them.",
+        "links": [
+          {
+            "label": "Open Lantern Yoru",
+            "href": "https://yoru.lumenaiassistant.com/",
+            "style": "primary"
+          }
+        ]
+      },
+      {
         "app": "animesoul",
         "title": "AnimeSoul",
-        "text": "AnimeSoul lives at its new GitHub Pages address, with rebuilt desktop downloads and payments working again.",
+        "text": "Daily Watch Streak, your personal Watchlist, and the new 60-second Daily Guess the Anime Challenge with shareable score cards.",
         "links": [
           {
             "label": "Open AnimeSoul",
             "href": "https://zylosstrikes.github.io/animesoul/",
             "style": "primary"
-          },
-          {
-            "label": "Android APK",
-            "href": "https://lumenaiassistant.com/download/animesoul.apk",
-            "style": "ghost",
-            "download": true
           }
         ]
       }
     ]
   },
   "entries": [
+    {
+      "id": "2026-12-26-nova-linx-voice-exam-cards",
+      "date": "2026-12-26",
+      "app": "nova-linx",
+      "title": "Hands-free Voice Chat, global Exam Mode and Answer Cards",
+      "notes": [
+        "Hands-free Voice Chat: talk to Nova Linx out loud and hear the reply, no typing needed.",
+        "Global Exam Mode syncs to exams worldwide, including JAMB, WAEC, BECE, SAT, GCSE, A-Levels, CBSE and IELTS, or set up your own custom exam.",
+        "One-tap Shareable Answer Cards turn any answer into a clean card you can share with friends."
+      ],
+      "links": [
+        {
+          "label": "Open Nova Linx",
+          "href": "https://lumenaiassistant.com/"
+        },
+        {
+          "label": "Android APK",
+          "href": "https://lumenaiassistant.com/download/nova-linx.apk",
+          "download": true
+        }
+      ]
+    },
+    {
+      "id": "2026-12-26-nova-code-templates-remix",
+      "date": "2026-12-26",
+      "app": "nova-code",
+      "title": "Starter Templates and Remix Gallery",
+      "notes": [
+        "One-click Starter Templates start a project for you, so beginners never face a blank editor.",
+        "The Remix Gallery lets you open a shared app, remix it into your own project, and share your live web app in seconds."
+      ],
+      "links": [
+        {
+          "label": "Open Nova Code",
+          "href": "https://lumenaiassistant.com/novacode"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-26-lantern-yoru-character-sharing",
+      "date": "2026-12-26",
+      "app": "lantern-yoru",
+      "title": "Character sharing",
+      "notes": [
+        "Share a custom character with a link so friends anywhere can open it and chat.",
+        "Open a shared character link to import that character and talk to it yourself."
+      ],
+      "links": [
+        {
+          "label": "Open Lantern Yoru",
+          "href": "https://yoru.lumenaiassistant.com/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-26-animesoul-streak-watchlist-challenge",
+      "date": "2026-12-26",
+      "app": "animesoul",
+      "title": "Daily Streak, Watchlist and Guess the Anime",
+      "notes": [
+        "Daily Watch Streak keeps count of the days you come back to AnimeSoul.",
+        "Your personal Watchlist tracks anime as Watchlist, Watching or Completed, with an episode tracker.",
+        "New: the 60-second Daily Guess the Anime Challenge, with a shareable score card for your result."
+      ],
+      "links": [
+        {
+          "label": "Open AnimeSoul",
+          "href": "https://zylosstrikes.github.io/animesoul/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-26-store-feature-vote",
+      "date": "2026-12-26",
+      "app": "store",
+      "title": "Vote on the next feature",
+      "notes": [
+        "A new Vote on the Next Feature box lets everyone, everywhere pick which studio features we build next and suggest their own ideas."
+      ],
+      "links": [
+        {
+          "label": "Vote now",
+          "href": "./#vote"
+        }
+      ]
+    },
     {
       "id": "2026-12-25-lantern-yoru-free-ai",
       "date": "2026-12-25",

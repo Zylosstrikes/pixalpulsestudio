@@ -11,7 +11,7 @@
   const safeHref = (h) => {
     const s = String(h || "");
     if (/onrender\.com/i.test(s)) return "";
-    if (/^https:\/\//i.test(s) || /^[a-z0-9_./-]+$/i.test(s)) return s;
+    if (/^https:\/\//i.test(s) || /^[a-z0-9_./#-]+$/i.test(s)) return s;
     return "";
   };
   const fmtDate = (iso) => {
@@ -23,7 +23,7 @@
     if (!href || !l.label) return "";
     const style = l.style || fallbackStyle || "ghost";
     const cls = style === "primary" ? "btn btn-primary" : "btn btn-ghost";
-    return '<a class="' + cls + '" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer"' + (l.download ? " download" : "") + ">" + esc(l.label) + "</a>";
+    return '<a class="' + cls + '" href="' + esc(href) + '"' + (/^(\.\/)?#/.test(href) ? "" : ' target="_blank" rel="noopener noreferrer"') + (l.download ? " download" : "") + ">" + esc(l.label) + "</a>";
   };
 
   fetch("./updates.json", { cache: "no-cache" })
