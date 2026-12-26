@@ -1,30 +1,30 @@
-const NOVA_APK = "https://lumenaiassistant.com/download/nova-linx.apk";
+const NOVA_APK = "https://github.com/Zylosstrikes/pixalpulsestudio/releases/download/downloads/nova-linx.apk";
 const DESKTOP_BUILDS = {
   "nova-linx": {
-    win: "https://lumenaiassistant.com/download/nova-linx-setup.exe",
-    lin: "https://lumenaiassistant.com/download/nova-linx.AppImage",
-    macArm: "https://lumenaiassistant.com/download/nova-linx-mac-arm64.zip",
-    macIntel: "https://lumenaiassistant.com/download/nova-linx-mac-x64.zip",
-    page: "https://lumenaiassistant.com/download",
+    win: "https://github.com/Zylosstrikes/pixalpulsestudio/releases/download/downloads/nova-linx-setup.exe",
+    lin: "https://github.com/Zylosstrikes/pixalpulsestudio/releases/download/downloads/nova-linx.AppImage",
+    macArm: "https://github.com/Zylosstrikes/pixalpulsestudio/releases/download/downloads/nova-linx-mac-arm64.zip",
+    macIntel: "https://github.com/Zylosstrikes/pixalpulsestudio/releases/download/downloads/nova-linx-mac-x64.zip",
+    page: "https://github.com/Zylosstrikes/pixalpulsestudio/releases/tag/downloads",
   },
   "nova-linx-android": {
-    win: "https://lumenaiassistant.com/download/nova-linx-setup.exe",
-    lin: "https://lumenaiassistant.com/download/nova-linx.AppImage",
-    macArm: "https://lumenaiassistant.com/download/nova-linx-mac-arm64.zip",
-    macIntel: "https://lumenaiassistant.com/download/nova-linx-mac-x64.zip",
-    page: "https://lumenaiassistant.com/download",
+    win: "https://github.com/Zylosstrikes/pixalpulsestudio/releases/download/downloads/nova-linx-setup.exe",
+    lin: "https://github.com/Zylosstrikes/pixalpulsestudio/releases/download/downloads/nova-linx.AppImage",
+    macArm: "https://github.com/Zylosstrikes/pixalpulsestudio/releases/download/downloads/nova-linx-mac-arm64.zip",
+    macIntel: "https://github.com/Zylosstrikes/pixalpulsestudio/releases/download/downloads/nova-linx-mac-x64.zip",
+    page: "https://github.com/Zylosstrikes/pixalpulsestudio/releases/tag/downloads",
   },
   "nova-code": {
-    win: "https://lumenaiassistant.com/download/nova-code-setup.exe",
-    lin: "https://lumenaiassistant.com/download/nova-code.AppImage",
-    macArm: "https://lumenaiassistant.com/download/nova-code-mac-arm64.zip",
-    macIntel: "https://lumenaiassistant.com/download/nova-code-mac-x64.zip",
+    win: "https://github.com/Zylosstrikes/pixalpulsestudio/releases/download/downloads/nova-code-setup.exe",
+    lin: "https://github.com/Zylosstrikes/pixalpulsestudio/releases/download/downloads/nova-code.AppImage",
+    macArm: "https://github.com/Zylosstrikes/pixalpulsestudio/releases/download/downloads/nova-code-mac-arm64.zip",
+    macIntel: "https://github.com/Zylosstrikes/pixalpulsestudio/releases/download/downloads/nova-code-mac-x64.zip",
   },
   animesoul: {
-    win: "https://lumenaiassistant.com/download/animesoul-setup.exe",
-    lin: "https://lumenaiassistant.com/download/animesoul.AppImage",
-    macArm: "https://lumenaiassistant.com/download/animesoul-mac-arm64.zip",
-    macIntel: "https://lumenaiassistant.com/download/animesoul-mac-x64.zip",
+    win: "https://github.com/Zylosstrikes/pixalpulsestudio/releases/download/downloads/animesoul-setup.exe",
+    lin: "https://github.com/Zylosstrikes/pixalpulsestudio/releases/download/downloads/animesoul.AppImage",
+    macArm: "https://github.com/Zylosstrikes/pixalpulsestudio/releases/download/downloads/animesoul-mac-arm64.zip",
+    macIntel: "https://github.com/Zylosstrikes/pixalpulsestudio/releases/download/downloads/animesoul-mac-x64.zip",
   },
 };
 
@@ -109,7 +109,7 @@ const APPS = [
       { src: "screenshots/nova-code/desktop-code.webp", alt: "Nova Code editor and preview on a computer", form: "desktop" },
     ],
     action: { label: "Open", href: "https://lumenaiassistant.com/novacode", type: "open" },
-    android: { kind: "file", label: "Download for Android", href: "https://lumenaiassistant.com/download/nova-code.apk" },
+    android: { kind: "file", label: "Download for Android", href: "https://github.com/Zylosstrikes/pixalpulsestudio/releases/download/downloads/nova-code.apk" },
     desktop: { kind: "file", label: "Download for laptop/PC" },
     featured: false,
     isNew: true,
@@ -129,7 +129,7 @@ const APPS = [
       { src: "screenshots/animesoul/phone-places.webp", alt: "AnimeSoul places you can enter", form: "phone" },
     ],
     action: { label: "Open", href: "https://zylosstrikes.github.io/animesoul", type: "open" },
-    android: { kind: "file", label: "Download for Android", href: "https://lumenaiassistant.com/download/animesoul.apk" },
+    android: { kind: "file", label: "Download for Android", href: "https://github.com/Zylosstrikes/pixalpulsestudio/releases/download/downloads/animesoul.apk" },
     desktop: { kind: "file", label: "Download for laptop/PC" },
     featured: false,
     isNew: true,
@@ -1094,7 +1094,7 @@ document.addEventListener("click", (e) => {
   const a = e.target.closest && e.target.closest("a[href]");
   if (!a) return;
   const href = a.getAttribute("href") || "";
-  const m = href.match(/\/download\/([a-z0-9-]+)\.(apk|exe|appimage|zip)/i);
+  const m = href.match(/\/download\/(?:downloads\/)?([a-z0-9-]+)\.(apk|exe|appimage|zip)/i);
   if (m) { window.novaTrack("download-" + m[1].toLowerCase() + "-" + m[2].toLowerCase()); return; }
   if (/\/api\/auth\/google\/start/.test(href)) { window.novaTrack("sign-in"); return; }
   if (/^https:\/\/lumenaiassistant\.com/.test(href)) window.novaTrack("open-" + (href.indexOf("/novacode") > -1 ? "nova-code" : "nova-linx"));

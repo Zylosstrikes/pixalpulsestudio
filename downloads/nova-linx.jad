@@ -1,0 +1,11 @@
+MIDlet-1: Nova Linx, /icon.png, com.pixelpulse.novalinx.NovaLinx
+MIDlet-Name: Nova Linx
+MIDlet-Vendor: PixelPulse Studios
+MIDlet-Version: 1.1.0
+MIDlet-Icon: /icon.png
+MIDlet-Description: Chat with Nova on your keypad phone
+MIDlet-Info-URL: https://lumenaiassistant.com/lite
+MIDlet-Jar-URL: https://zylosstrikes.github.io/pixalpulsestudio/downloads/nova-linx.jar
+MIDlet-Jar-Size: 9804
+MicroEdition-Configuration: CLDC-1.1
+MicroEdition-Profile: MIDP-2.0

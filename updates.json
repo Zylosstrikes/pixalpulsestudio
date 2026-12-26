@@ -44,7 +44,7 @@
           },
           {
             "label": "Android APK",
-            "href": "https://lumenaiassistant.com/download/nova-linx.apk",
+            "href": "https://github.com/Zylosstrikes/pixalpulsestudio/releases/download/downloads/nova-linx.apk",
             "style": "ghost",
             "download": true
           }
@@ -106,7 +106,7 @@
         },
         {
           "label": "Android APK",
-          "href": "https://lumenaiassistant.com/download/nova-linx.apk",
+          "href": "https://github.com/Zylosstrikes/pixalpulsestudio/releases/download/downloads/nova-linx.apk",
           "download": true
         }
       ]
@@ -245,7 +245,7 @@
         },
         {
           "label": "Android APK",
-          "href": "https://lumenaiassistant.com/download/animesoul.apk",
+          "href": "https://github.com/Zylosstrikes/pixalpulsestudio/releases/download/downloads/animesoul.apk",
           "download": true
         }
       ]
