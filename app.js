@@ -423,9 +423,10 @@ function apiMarkup(app, variant) {
   const cls = variant === "btn" ? "btn btn-api" : "card-cta api";
   return `<a class="${cls}" href="${href}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`;
 }
-/* 20261227a: changelog shown in each app's details modal (newest first), current through Dec 26-27, 2026. */
+/* 20261227a: changelog shown in each app's details modal (newest first), current through Dec 27, 2026. */
 const CHANGELOG = {
   "nova-linx": [
+    { v: "Web · Dec 27, 2026", items: ["Chat outline: the chat menu lists every question in the open conversation with a preview of the answer, plus totals for questions, answers, words and reading time", "Tap any item to jump to it, or use the filter box to find a question or answer", "Works in any language, on phones and computers, and reads only what is already on your screen"] },
     { v: "Web · Dec 26–27, 2026", items: ["Install app works everywhere: it uses your browser's install prompt, or opens an Install sheet with the Android APK, desktop downloads and step-by-step steps for your phone or computer", "App downloads now come from GitHub Releases, so they download reliably on any network", "Photo Homework Solver: snap or upload a math, science or essay question and get a step-by-step answer in the explanation language you choose", "Hands-free Voice Chat: talk out loud and hear the reply, in the languages your device supports", "Global Study & Exam Mode with timed quizzes, flashcards and a daily study streak, synced to exams worldwide such as JAMB, WAEC, BECE, SAT, GCSE, A-Levels, CBSE and IELTS, or your own custom exam", "Share This Answer cards: turn an answer, quiz score or picture into a card you can download or share", "Links to the Pixal Pulse Studio store, and bug and link fixes"] },
     { v: "Web · Dec 25, 2026", items: ["Cleaner chat bar: removed the purple bar, focus box and highlight in dark and light mode", "Nova Linx Pro payments are working again"] },
     { v: "Android 1.15 · Dec 20, 2026", items: ["Nova Linx Pro follows your signed-in account in the Android app and the desktop app", "Pro refreshes when you come back to the app and resets when you switch accounts"] },
@@ -435,6 +436,7 @@ const CHANGELOG = {
     { v: "1.14 · Nov 29, 2026", items: ["Answers follow your device language and place", "Translator mic and Music maker improvements", "Find a song has its own full-screen page"] }
   ],
   "nova-linx-android": [
+    { v: "Android 1.15 · Dec 27, 2026", items: ["The Android app opens the latest Nova Linx, including the new Chat outline for jumping to any question in a conversation"] },
     { v: "Android 1.15 · Dec 26, 2026", items: ["The APK now downloads from GitHub Releases, so the download works reliably on any network", "Same app and signing key, installs over the current version"] },
     { v: "Android 1.15 · Dec 20, 2026", items: ["Nova Linx Pro follows the account you paid with: pay for Pro on the web, sign in with the same account in the app, and Pro unlocks", "Pro refreshes when you come back to the app and resets when you switch accounts"] },
     { v: "1.14 · Dec 17, 2026", items: ["Smaller download: the Android app is now about a quarter of its previous size", "Same features, same signing key, installs over the current version"] },
@@ -445,6 +447,7 @@ const CHANGELOG = {
     { v: "Dec 17, 2026", items: ["Developer docs load faster with compressed pages"] }
   ],
   "nova-code": [
+    { v: "1.1 · Dec 27, 2026", items: ["Import a project from a .zip file: use the More menu, or drop a .zip onto the editor to open it as a new project"] },
     { v: "1.1 · Dec 26–27, 2026", items: ["Instant Shareable Project Links: share a small HTML, CSS and JavaScript project as a link that opens without a backend", "Share link is easy to find, including in the More menu on phones and very small screens", "Starter Templates bar with one-click templates such as Quiz Game, Online Store, Link-in-Bio and Study Timer", "Featured and remixable gallery: open a shared app, remix it into your own project and share your live web app", "Android, Windows, Linux and Mac downloads now come from GitHub Releases, so they download reliably", "Nova Code is reachable again at lumenaiassistant.com/novacode, with bug and link fixes"] },
     { v: "Dec 25, 2026", items: ["Nova Code links fixed: it opens at lumenaiassistant.com/novacode, and store links no longer point to old addresses"] },
     { v: "Dec 18–20, 2026", items: ["Publish & Share live links: publish a project and send friends a live link", "Friends can open the link and remix the project in Nova Code"] },
@@ -453,12 +456,14 @@ const CHANGELOG = {
     { v: "1.1 · Dec 4, 2026", items: ["Redesigned as a pro editor, with Continue with Google", "Builds write complete, playable games and fix preview errors"] }
   ],
   "animesoul": [
+    { v: "1.2.12 · Dec 27, 2026", items: ["Episode Progress Tracker in My Watchlist: set each title's total episodes to see Ep X / Y with a progress bar and percentage, use +1 / -1, and the title is marked Completed when you reach the total", "Watch stats card: episodes watched, titles completed, share of titles finished and episodes left", "Phones: messages now appear at the top and never cover the controls or the Daily Guess Play button on small screens"] },
     { v: "1.2.11 · Dec 26–27, 2026", items: ["Tier List Maker & Watch-Party: rank anime into S, A, B, C and D tiers by drag-and-drop or tap-to-assign, add your own titles, then download a branded image or share a link friends can remix", "Mobile polish: Top Picks Watch and Watchlist buttons no longer clip on phones, long messages wrap inside the screen, and the Discover search button is no longer cut off", "Daily Guess the Anime Challenge: 5 rounds in 60 seconds, a Practice mode, a challenge streak and a shareable score card", "Android, Windows, Linux and Mac downloads now come from GitHub Releases, so they download reliably"] },
     { v: "Dec 25, 2026", items: ["Daily Watch Streak and your personal Watchlist with Watchlist, Watching and Completed, plus an episode tracker", "New home at zylosstrikes.github.io/animesoul, with rebuilt downloads that open the new address", "AnimeSoul payments are working again"] },
     { v: "1.2.11 · Dec 20, 2026", items: ["New chat stage with glass message bubbles", "Actions and speech are styled differently, and the message box has quick chips"] },
     { v: "Dec 17, 2026", items: ["Share this app from its store card or details page"] }
   ],
   "lantern-yoru": [
+    { v: "Dec 27, 2026", items: ["Save story: export a chat or group chat as Markdown or TXT, or copy it", "Pinned Soul Cards are used as story memory in chats, calls and groups"] },
     { v: "Dec 26–27, 2026", items: ["Import character: bring in a character someone shared with you", "Community starter pack of characters to start chatting right away", "Group chat fixes: replies that follow a character line now work and stay in character, and Continue works again", "Layout, contrast and Guest label fixes"] },
     { v: "Dec 25, 2026", items: ["Character sharing: share a custom character with a link so friends anywhere can open, import and chat with it", "Full in-character AI chat replies, voice replies, speech-to-text and picture generation are back", "Live at its new address, yoru.lumenaiassistant.com", "Lantern Yoru Android 1.1 opens the new address (uninstall the older app first)"] },
     { v: "Dec 20, 2026", items: ["New chat stage with glass message bubbles, separate styling for actions and speech, and a floating message box"] },
