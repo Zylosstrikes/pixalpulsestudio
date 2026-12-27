@@ -157,6 +157,21 @@ const APPS = [
 ];
 
 const CATEGORIES = ["All", "Assistant", "Android", "Developer", "Entertainment"];
+/* 20261227a: platforms each app runs on, used by the platform filter and the "Best for your device" bar. */
+const APP_PLATFORMS = {
+  "nova-linx": ["web", "android", "desktop"],
+  "nova-linx-android": ["android", "desktop"],
+  "nova-linx-api": ["web"],
+  "nova-code": ["web", "android", "desktop"],
+  animesoul: ["web", "android", "desktop"],
+  "lantern-yoru": ["web", "android", "desktop"],
+};
+const PLATFORMS = [
+  { id: "all", label: "All platforms" },
+  { id: "web", label: "Web" },
+  { id: "android", label: "Android" },
+  { id: "desktop", label: "Desktop" },
+];
 const SEEN_KEY = "pps-last-seen-versions";
 const ICO_PHONE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"></rect><path d="M11 18h2" stroke-linecap="round"></path></svg>`;
 const ICO_LAPTOP = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M2 20h20" stroke-linecap="round"></path></svg>`;
@@ -178,6 +193,7 @@ const els = {
 };
 
 let category = "All";
+let platform = "all";
 let lastFocus = null;
 let lbShots = [];
 let lbIndex = 0;
@@ -336,6 +352,18 @@ function escapeHtml(s) {
     .replace(/"/g, "&quot;");
 }
 
+function isBestSlot(app, slot) {
+  const dev = bestDeviceSafe();
+  if (!dev) return false;
+  if (slot === "android") return dev.id === "android" && app.android && app.android.kind === "file";
+  if (slot === "desktop") return (dev.id === "windows" || dev.id === "mac" || dev.id === "linux") && app.desktop && app.desktop.kind === "file";
+  return false;
+}
+
+function bestDeviceSafe() {
+  try { return bestDevice(); } catch (_) { return null; }
+}
+
 function downloadLink(app, slot, variant) {
   const spec = app[slot];
   if (!spec) return "";
@@ -354,7 +382,8 @@ function downloadLink(app, slot, variant) {
     : `card-cta ${slot === "android" ? "android" : "laptop"}`;
   const icon = slot === "android" ? ICO_PHONE : ICO_LAPTOP;
   const extra = isFile ? " download" : "";
-  return `<a class="${cls}" href="${href}" target="_blank" rel="noopener noreferrer"${extra} data-mark-seen="${app.id}">${icon}${escapeHtml(spec.label)}</a>`;
+  const best = isBestSlot(app, slot) ? " is-best" : "";
+  return `<a class="${cls}${best}" href="${href}" target="_blank" rel="noopener noreferrer"${extra} data-mark-seen="${app.id}">${icon}${escapeHtml(spec.label)}</a>`;
 }
 
 function downloadButtons(app, variant) {
@@ -394,30 +423,45 @@ function apiMarkup(app, variant) {
   const cls = variant === "btn" ? "btn btn-api" : "card-cta api";
   return `<a class="${cls}" href="${href}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`;
 }
-/* 20261217b: changelog shown in each app's details modal (newest first). */
+/* 20261227a: changelog shown in each app's details modal (newest first), current through Dec 26-27, 2026. */
 const CHANGELOG = {
   "nova-linx": [
+    { v: "Web · Dec 26–27, 2026", items: ["Install app works everywhere: it uses your browser's install prompt, or opens an Install sheet with the Android APK, desktop downloads and step-by-step steps for your phone or computer", "App downloads now come from GitHub Releases, so they download reliably on any network", "Photo Homework Solver: snap or upload a math, science or essay question and get a step-by-step answer in the explanation language you choose", "Hands-free Voice Chat: talk out loud and hear the reply, in the languages your device supports", "Global Study & Exam Mode with timed quizzes, flashcards and a daily study streak, synced to exams worldwide such as JAMB, WAEC, BECE, SAT, GCSE, A-Levels, CBSE and IELTS, or your own custom exam", "Share This Answer cards: turn an answer, quiz score or picture into a card you can download or share", "Links to the Pixal Pulse Studio store, and bug and link fixes"] },
+    { v: "Web · Dec 25, 2026", items: ["Cleaner chat bar: removed the purple bar, focus box and highlight in dark and light mode", "Nova Linx Pro payments are working again"] },
+    { v: "Android 1.15 · Dec 20, 2026", items: ["Nova Linx Pro follows your signed-in account in the Android app and the desktop app", "Pro refreshes when you come back to the app and resets when you switch accounts"] },
     { v: "Web · Dec 17, 2026", items: ["Prompt templates for study, coding, writing, brainstorming and everyday tasks", "Export a chat as Markdown (.md) or a clean print-ready page you can save as PDF", "Smaller downloads: compressed pages and files, and lighter icons", "Keyboard shortcuts (press ?) and resumable app downloads"] },
     { v: "Web · Dec 5, 2026", items: ["Smarter, playable builds, including 3D block worlds with touch controls", "Preview errors are fixed automatically"] },
     { v: "Web · Dec 4, 2026", items: ["Build mode in the chat: describe an app, game or site and get a live preview"] },
     { v: "1.14 · Nov 29, 2026", items: ["Answers follow your device language and place", "Translator mic and Music maker improvements", "Find a song has its own full-screen page"] }
   ],
   "nova-linx-android": [
+    { v: "Android 1.15 · Dec 26, 2026", items: ["The APK now downloads from GitHub Releases, so the download works reliably on any network", "Same app and signing key, installs over the current version"] },
+    { v: "Android 1.15 · Dec 20, 2026", items: ["Nova Linx Pro follows the account you paid with: pay for Pro on the web, sign in with the same account in the app, and Pro unlocks", "Pro refreshes when you come back to the app and resets when you switch accounts"] },
     { v: "1.14 · Dec 17, 2026", items: ["Smaller download: the Android app is now about a quarter of its previous size", "Same features, same signing key, installs over the current version"] },
     { v: "1.14 · Nov 29, 2026", items: ["Follows your device language and place", "Home-screen widgets and the pop-up assistant"] }
   ],
   "nova-linx-api": [
+    { v: "Dec 26, 2026", items: ["The API keys site at lumenaiassistant.com/developers is reachable again and linked from the store", "Bug and link fixes across the developer pages"] },
     { v: "Dec 17, 2026", items: ["Developer docs load faster with compressed pages"] }
   ],
   "nova-code": [
+    { v: "1.1 · Dec 26–27, 2026", items: ["Instant Shareable Project Links: share a small HTML, CSS and JavaScript project as a link that opens without a backend", "Share link is easy to find, including in the More menu on phones and very small screens", "Starter Templates bar with one-click templates such as Quiz Game, Online Store, Link-in-Bio and Study Timer", "Featured and remixable gallery: open a shared app, remix it into your own project and share your live web app", "Android, Windows, Linux and Mac downloads now come from GitHub Releases, so they download reliably", "Nova Code is reachable again at lumenaiassistant.com/novacode, with bug and link fixes"] },
+    { v: "Dec 25, 2026", items: ["Nova Code links fixed: it opens at lumenaiassistant.com/novacode, and store links no longer point to old addresses"] },
+    { v: "Dec 18–20, 2026", items: ["Publish & Share live links: publish a project and send friends a live link", "Friends can open the link and remix the project in Nova Code"] },
     { v: "1.1 · Dec 17, 2026", items: ["Ready-to-run templates: Portfolio, Calculator, Mini Game, Landing Page and Notes App", "Mobile, tablet and desktop preview sizes", "One-click Format for HTML, CSS, JavaScript and JSON", "Find & Replace with Ctrl/Cmd + H"] },
     { v: "Dec 17, 2026", items: ["Editing tools: duplicate files, save shortcuts and a clearer save message"] },
     { v: "1.1 · Dec 4, 2026", items: ["Redesigned as a pro editor, with Continue with Google", "Builds write complete, playable games and fix preview errors"] }
   ],
   "animesoul": [
+    { v: "1.2.11 · Dec 26–27, 2026", items: ["Tier List Maker & Watch-Party: rank anime into S, A, B, C and D tiers by drag-and-drop or tap-to-assign, add your own titles, then download a branded image or share a link friends can remix", "Mobile polish: Top Picks Watch and Watchlist buttons no longer clip on phones, long messages wrap inside the screen, and the Discover search button is no longer cut off", "Daily Guess the Anime Challenge: 5 rounds in 60 seconds, a Practice mode, a challenge streak and a shareable score card", "Android, Windows, Linux and Mac downloads now come from GitHub Releases, so they download reliably"] },
+    { v: "Dec 25, 2026", items: ["Daily Watch Streak and your personal Watchlist with Watchlist, Watching and Completed, plus an episode tracker", "New home at zylosstrikes.github.io/animesoul, with rebuilt downloads that open the new address", "AnimeSoul payments are working again"] },
+    { v: "1.2.11 · Dec 20, 2026", items: ["New chat stage with glass message bubbles", "Actions and speech are styled differently, and the message box has quick chips"] },
     { v: "Dec 17, 2026", items: ["Share this app from its store card or details page"] }
   ],
   "lantern-yoru": [
+    { v: "Dec 26–27, 2026", items: ["Import character: bring in a character someone shared with you", "Community starter pack of characters to start chatting right away", "Group chat fixes: replies that follow a character line now work and stay in character, and Continue works again", "Layout, contrast and Guest label fixes"] },
+    { v: "Dec 25, 2026", items: ["Character sharing: share a custom character with a link so friends anywhere can open, import and chat with it", "Full in-character AI chat replies, voice replies, speech-to-text and picture generation are back", "Live at its new address, yoru.lumenaiassistant.com", "Lantern Yoru Android 1.1 opens the new address (uninstall the older app first)"] },
+    { v: "Dec 20, 2026", items: ["New chat stage with glass message bubbles, separate styling for actions and speech, and a floating message box"] },
     { v: "Dec 17, 2026", items: ["Share this app from its store card or details page"] }
   ]
 };
@@ -457,8 +501,13 @@ function cardHTML(app) {
     </article>`;
 }
 
+function appPlatforms(app) {
+  return APP_PLATFORMS[app.id] || ["web"];
+}
+
 function matches(app, q, cat) {
   if (cat && cat !== "All" && app.category !== cat) return false;
+  if (platform !== "all" && !appPlatforms(app).includes(platform)) return false;
   if (!q) return true;
   const hay = `${app.name} ${app.category} ${app.blurb} ${app.description}`.toLowerCase();
   return hay.includes(q);
@@ -482,7 +531,7 @@ function enhanceFeatured() {
 
 function render() {
   const q = (els.search.value || "").trim().toLowerCase();
-  const filtering = Boolean(q) || category !== "All";
+  const filtering = Boolean(q) || category !== "All" || platform !== "all";
   const visible = APPS.filter((a) => matches(a, q, category));
 
   els.hero.hidden = filtering;
@@ -681,6 +730,85 @@ els.chips.addEventListener("click", (e) => {
 });
 
 els.search.addEventListener("input", render);
+
+const platformChips = document.getElementById("platform-chips");
+if (platformChips) {
+  platformChips.innerHTML = PLATFORMS.map(
+    (p) => `<button class="chip" type="button" data-platform="${p.id}" aria-pressed="${p.id === "all" ? "true" : "false"}">${p.label}</button>`
+  ).join("");
+  platformChips.addEventListener("click", (e) => {
+    const btn = e.target.closest(".chip");
+    if (!btn) return;
+    platform = btn.dataset.platform || "all";
+    platformChips.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(c === btn)));
+    render();
+  });
+}
+
+/* 20261227a: "Best for your device" quick-install bar. Detects Android, iPhone/iPad, Windows, macOS,
+   Linux/ChromeOS or a plain browser, and offers the one right button per app, for everyone, everywhere. */
+function bestDevice() {
+  const ua = navigator.userAgent || "";
+  const kind = deviceKind();
+  if (kind === "android") return { id: "android", name: "Android", note: "Android app downloads (APK) that install straight onto your phone or tablet." };
+  if (kind === "ios") return { id: "ios", name: "iPhone or iPad", note: "Open each app in your browser. To keep it like an app, tap Share, then Add to Home Screen." };
+  if (/CrOS/i.test(ua)) return { id: "chromeos", name: "ChromeOS", note: "Open each app in your browser, or install the Linux version if Linux is turned on." };
+  const plat = desktopPlatform();
+  if (plat === "mac") return { id: "mac", name: "Mac", note: `Mac downloads for ${isAppleSilicon() ? "Apple silicon" : "Intel Macs"}. The other Mac version is on each app's details page.` };
+  if (plat === "lin") return { id: "linux", name: "Linux", note: "Linux AppImage downloads. Make the file executable, then open it." };
+  return { id: "windows", name: "Windows", note: "Windows installers (.exe) for your PC." };
+}
+
+function bestAction(app, dev) {
+  const open = app.action && app.action.href && app.action.type !== "download"
+    ? { href: app.action.href, label: app.id === "nova-linx-api" ? "Get API key" : "Open on the web", download: false }
+    : null;
+  if (dev.id === "android" && app.android && app.android.kind === "file" && app.android.href) {
+    return { href: app.android.href, label: "Download for Android", download: true };
+  }
+  if ((dev.id === "windows" || dev.id === "mac" || dev.id === "linux") && app.desktop && app.desktop.kind === "file") {
+    const href = desktopFileUrl(app);
+    if (href) return { href, label: `Download for ${dev.name}`, download: true };
+  }
+  if (open) return open;
+  // A download-only listing (Nova Linx for Android): on iPhone/iPad the APK cannot be installed, so open Nova Linx on the web.
+  if (dev.id === "ios" && app.id === "nova-linx-android") {
+    return { href: "https://lumenaiassistant.com", label: "Open on the web", download: false };
+  }
+  if (app.android && app.android.kind === "file" && app.android.href) {
+    return { href: app.android.href, label: "Download for Android", download: true };
+  }
+  return null;
+}
+
+function renderDevicePick() {
+  const box = document.getElementById("device-pick");
+  if (!box) return;
+  const dev = bestDevice();
+  const items = APPS.map((app) => {
+    const best = bestAction(app, dev);
+    if (!best) return "";
+    const secondary = best.download && app.action && app.action.href && app.action.type !== "download"
+      ? `<a class="dp-alt" href="${app.action.href}" target="_blank" rel="noopener noreferrer">${app.id === "nova-linx-api" ? "Open" : "Open on the web"}</a>`
+      : "";
+    return `<li class="dp-item">
+      <img src="${app.icon}" alt="" width="40" height="40" loading="lazy" decoding="async">
+      <div class="dp-name">${escapeHtml(app.name)}</div>
+      <a class="btn btn-primary dp-best" href="${best.href}" target="_blank" rel="noopener noreferrer"${best.download ? " download" : ""} data-mark-seen="${app.id}">${escapeHtml(best.label)}</a>
+      ${secondary}
+    </li>`;
+  }).join("");
+  box.innerHTML = `<div class="dp-head">
+      <p class="kicker"><i></i> Best for your device</p>
+      <h2 id="device-pick-title">You're on ${escapeHtml(dev.name)}</h2>
+      <p class="dp-note">${escapeHtml(dev.note)} Downloads come from GitHub Releases.</p>
+    </div>
+    <ul class="dp-list" role="list">${items}</ul>`;
+  box.hidden = false;
+}
+
+renderDevicePick();
+
 
 document.addEventListener("click", (e) => {
   const upd = e.target.closest("[data-update]");
@@ -894,6 +1022,7 @@ async function loadVersions() {
   applyVersion("nova-code", nc, file);
   // AnimeSoul version comes live from its version.json (CORS allowed); versions.json is the fallback.
   applyVersion("animesoul", asv, file);
+  applyVersion("lantern-yoru", null, file);
   render();
   if (!els.modal.hidden) {
     const id = (location.hash.match(/app=([a-z0-9-]+)/i) || [])[1];
