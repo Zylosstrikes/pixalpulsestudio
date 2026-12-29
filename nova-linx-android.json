@@ -1,0 +1,8 @@
+{
+  "versionName": "1.19",
+  "versionCode": 19,
+  "apkUrl": "https://github.com/Zylosstrikes/pixalpulsestudio/releases/download/downloads/nova-linx.apk",
+  "notes": "Nova Linx 1.19 adds an update screen: when a newer Android version is out, the app shows it with an Update button that downloads and installs it from GitHub.",
+  "desktopVersion": "1.0.0",
+  "desktopUrl": "https://github.com/Zylosstrikes/pixalpulsestudio/releases/tag/downloads"
+}
