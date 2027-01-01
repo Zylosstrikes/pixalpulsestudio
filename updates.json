@@ -69,7 +69,7 @@
         "links": [
           {
             "label": "Open Lantern Yoru",
-            "href": "https://yoru.lumenaiassistant.com/",
+            "href": "https://lantern-yoru.onrender.com/",
             "style": "primary"
           }
         ]
@@ -81,7 +81,7 @@
         "links": [
           {
             "label": "Open AnimeSoul",
-            "href": "https://zylosstrikes.github.io/animesoul/",
+            "href": "https://animesoul.onrender.com/",
             "style": "primary"
           }
         ]
@@ -139,7 +139,7 @@
       "links": [
         {
           "label": "Open Lantern Yoru",
-          "href": "https://yoru.lumenaiassistant.com/"
+          "href": "https://lantern-yoru.onrender.com/"
         }
       ]
     },
@@ -156,7 +156,7 @@
       "links": [
         {
           "label": "Open AnimeSoul",
-          "href": "https://zylosstrikes.github.io/animesoul/"
+          "href": "https://animesoul.onrender.com/"
         }
       ]
     },
@@ -188,7 +188,7 @@
       "links": [
         {
           "label": "Open Lantern Yoru",
-          "href": "https://yoru.lumenaiassistant.com/"
+          "href": "https://lantern-yoru.onrender.com/"
         }
       ]
     },
@@ -241,7 +241,7 @@
       "links": [
         {
           "label": "Open AnimeSoul",
-          "href": "https://zylosstrikes.github.io/animesoul/"
+          "href": "https://animesoul.onrender.com/"
         },
         {
           "label": "Android APK",
@@ -290,7 +290,7 @@
       "links": [
         {
           "label": "Open AnimeSoul",
-          "href": "https://zylosstrikes.github.io/animesoul/"
+          "href": "https://animesoul.onrender.com/"
         }
       ]
     },
@@ -305,7 +305,7 @@
       "links": [
         {
           "label": "Open Lantern Yoru",
-          "href": "https://yoru.lumenaiassistant.com/"
+          "href": "https://lantern-yoru.onrender.com/"
         }
       ]
     },

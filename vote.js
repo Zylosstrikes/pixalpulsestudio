@@ -7,7 +7,7 @@
 
   var KEY = "pps-feature-votes-v1";
   var ISSUE_BASE = "https://github.com/Zylosstrikes/pixalpulsestudio/issues/new";
-  var STORE_URL = "https://zylosstrikes.github.io/pixalpulsestudio/#vote";
+  var STORE_URL = "https://pixalpulsestudio.onrender.com/#vote";
   var OPTIONS = [
     { id: "offline-mode", app: "All apps", name: "Offline Mode", text: "Keep chatting, studying and browsing even without internet." },
     { id: "novacode-rooms", app: "Nova Code", name: "Collaborative Nova Code Rooms", text: "Build the same web app together with friends in real time." },

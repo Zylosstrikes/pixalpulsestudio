@@ -128,7 +128,7 @@ const APPS = [
       { src: "screenshots/animesoul/phone-stories.webp", alt: "AnimeSoul stories", form: "phone" },
       { src: "screenshots/animesoul/phone-places.webp", alt: "AnimeSoul places you can enter", form: "phone" },
     ],
-    action: { label: "Open", href: "https://zylosstrikes.github.io/animesoul", type: "open" },
+    action: { label: "Open", href: "https://animesoul.onrender.com", type: "open" },
     android: { kind: "file", label: "Download for Android", href: "https://github.com/Zylosstrikes/pixalpulsestudio/releases/download/downloads/animesoul.apk" },
     desktop: { kind: "file", label: "Download for laptop/PC" },
     featured: false,
@@ -147,10 +147,10 @@ const APPS = [
       { src: "screenshots/lantern-yoru/phone-chat.webp", alt: "A Lantern Yoru chat on a phone", form: "phone" },
       { src: "screenshots/lantern-yoru/desktop-home.webp", alt: "Lantern Yoru on a computer", form: "desktop" },
     ],
-    // Hosted free on the studio box and served through the Cloudflare tunnel at yoru.lumenaiassistant.com.
-    action: { label: "Open", href: "https://yoru.lumenaiassistant.com", type: "open" },
+    // Hosted free on Render at lantern-yoru.onrender.com.
+    action: { label: "Open", href: "https://lantern-yoru.onrender.com", type: "open" },
     android: { kind: "file", label: "Download for Android", href: "https://zylosstrikes.github.io/pixalpulsestudio/downloads/lantern-yoru.apk" },
-    desktop: { kind: "web", label: "Open on laptop/PC", href: "https://yoru.lumenaiassistant.com" },
+    desktop: { kind: "web", label: "Open on laptop/PC", href: "https://lantern-yoru.onrender.com" },
     featured: true,
     isNew: true,
   },
@@ -1018,7 +1018,7 @@ async function loadVersions() {
   const [nl, nc, asv] = await Promise.all([
     fetchNovaLinxVersion(),
     fetchLiveVersion("https://lumenaiassistant.com/novacode/version.json"),
-    fetchLiveVersion("https://zylosstrikes.github.io/animesoul/version.json"),
+    fetchLiveVersion("https://animesoul.onrender.com/version.json"),
     fileP,
   ]);
   applyVersion("nova-linx", nl, file);
